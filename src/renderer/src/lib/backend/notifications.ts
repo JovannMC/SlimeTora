@@ -164,7 +164,7 @@ function onTrackerConnected(device: DeviceSnapshot, snapshot: TrackerSnapshot) {
 
 	const current = get(connectedTrackers).find((tracker) => tracker.id === snapshot.trackerId);
 	const saved = get(knownTrackers).find((tracker) => tracker.id === snapshot.trackerId);
-	const savedSettings = saved?.settings;
+	const savedSettings = saved?.settings && { ...saved.settings, emulatedFeet: false };
 	const globalSettings = get(globalTrackerSettings);
 	const rssi = snapshot.rssi ?? device.trackers.find((tracker) => tracker.rssi !== undefined)?.rssi;
 
@@ -178,7 +178,7 @@ function onTrackerConnected(device: DeviceSnapshot, snapshot: TrackerSnapshot) {
 			fps: globalSettings.fps,
 			mode: globalSettings.mode,
 			dynamicCalibration: [...globalSettings.dynamicCalibration],
-			emulatedFeet: globalSettings.emulatedFeet,
+			emulatedFeet: false,
 		},
 		data: {
 			...(current?.data ?? { rotation: [0, 0, 0], acceleration: [0, 0, 0] }),

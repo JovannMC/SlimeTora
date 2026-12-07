@@ -46,7 +46,7 @@
 		accelerometer = settings.sensorAutoCorrection.includes("accel");
 		gyroscope = settings.sensorAutoCorrection.includes("gyro");
 		magnetometer = settings.sensorAutoCorrection.includes("mag");
-		emulatedFeet = found.settings?.emulatedFeet ?? false;
+		emulatedFeet = false;
 	});
 
 	let fps = $state("50");
@@ -157,7 +157,7 @@
 				fps: settings.fpsMode,
 				mode: settings.sensorMode,
 				dynamicCalibration: settings.sensorAutoCorrection.map((kind) => kind as LocalAutoCorrection),
-				emulatedFeet: item.settings?.emulatedFeet ?? false,
+				emulatedFeet: false,
 			};
 			const updated = { ...item, settings: localSettings };
 			void saveTrackerConfig({

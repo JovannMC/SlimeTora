@@ -111,20 +111,20 @@
 					<Icon icon={connectionIcon} width={14} class="text-text-alt" />
 					<span class="flex items-center gap-1">
 						<Icon icon="ri:battery-fill" width={14} class="text-text-alt" />
-						<span class="text-sm text-text-alt" id="battery-small">
+						<span class="text-sm text-text-alt">
 							{batteryPercent === undefined ? $t("home.card.status.unknown") : `${batteryPercent}%`}
 						</span>
 					</span>
-					<span class="flex items-center gap-1 text-sm text-text-alt" id="mag-small">
-						<Icon icon="ri:compass-3-fill" width={14} class="bg-transparent! {magClass}" id="mag-icon" />
-						<span class="bg-transparent! uppercase {magClass}" id="mag-text">{magStatusDisplay}</span>
+					<span class="flex items-center gap-1 text-sm text-text-alt">
+						<Icon icon="ri:compass-3-fill" width={14} class="bg-transparent! {magClass}" />
+						<span class="bg-transparent! uppercase {magClass}">{magStatusDisplay}</span>
 					</span>
-					<span class="flex items-center gap-1" id="rssi-status">
+					<span class="flex items-center gap-1">
 						<Icon icon="ri:signal-wifi-fill" width={14} class="text-text-alt" />
-						<span class="text-text-alt" id="rssi">{rssi === undefined ? "N/A" : `${rssi} dBm`}</span>
+						<span class="text-text-alt">{rssi === undefined ? "N/A" : `${rssi} dBm`}</span>
 					</span>
 					{#if $sessionState.slimevrTransport === "solarxr" && slimevrDiagnostic?.tps !== undefined}
-						<span class="flex items-center gap-1" id="slimevr-tps">
+						<span class="flex items-center gap-1">
 							<Icon icon="ri:speed-up-fill" width={14} class="text-text-alt" />
 							<span class="text-text-alt" aria-label="SlimeVR TPS">{slimevrDiagnostic.tps} TPS</span>
 						</span>
@@ -169,20 +169,20 @@
 			<!-- basic details -->
 			<p class="flex items-center gap-1">
 				<b>{$t("home.card.device")}</b>
-				<span id="device-type">{id} ({type})</span>
+				<span>{id} ({type})</span>
 				<Icon icon={connectionIcon} width={16} class="text-text-alt" />
 			</p>
 
 			<!-- imu data -->
 			<p>
 				<b>{$t("home.card.imu")}</b>
-				<span id="imu">R ({rotation.join(", ")}) - A ({acceleration.join(", ")})</span>
+				<span>R ({rotation.join(", ")}) - A ({acceleration.join(", ")})</span>
 			</p>
 
 			<!-- battery data -->
 			<p class="flex flex-row items-center">
 				<b>{$t("home.card.battery")}</b>
-				<span class="ml-1 flex flex-row items-center justify-center gap-1" id="battery-main">
+				<span class="ml-1 flex flex-row items-center justify-center gap-1">
 					<span>
 						{batteryPercent === undefined ? $t("home.card.status.unknown") : `${batteryPercent}%`}
 						({batteryVoltage === undefined ? $t("home.card.status.unknown") : `${batteryVoltage / 1000}V`})
@@ -203,29 +203,24 @@
 			{/if}
 
 			<!-- status data -->
-			<div id="status" class="flex items-center gap-1 text-center">
+			<div class="flex items-center gap-1 text-center">
 				<b>{$t("home.card.status.text")}</b>
-				<div class="flex items-center gap-2" id="battery-status">
+				<div class="flex items-center gap-2">
 					<!-- mag status -->
-					<div class="flex items-center gap-1" id="mag-status">
+					<div class="flex items-center gap-1">
 						<Tooltip content={$t("home.card.tooltip.mag_status")} position="up" width="200px">
-							<Icon
-								icon="ri:compass-3-fill"
-								width={16}
-								class="bg-transparent! {magClass}"
-								id="mag-icon"
-							/>
+							<Icon icon="ri:compass-3-fill" width={16} class="bg-transparent! {magClass}" />
 						</Tooltip>
-						<span class="bg-transparent! uppercase {magClass}" id="mag-text">
+						<span class="bg-transparent! uppercase {magClass}">
 							{magStatusDisplay}
 						</span>
 					</div>
 					<!-- rssi status -->
-					<div class="flex items-center gap-1" id="rssi-status">
+					<div class="flex items-center gap-1">
 						<Tooltip content={$t("home.card.tooltip.rssi")} position="up" width="200px">
 							<Icon icon="ri:signal-wifi-fill" width={16} class="text-text-alt" />
 						</Tooltip>
-						<span class="text-text-alt" id="rssi">{rssi === undefined ? "N/A" : `${rssi} dBm`}</span>
+						<span class="text-text-alt">{rssi === undefined ? "N/A" : `${rssi} dBm`}</span>
 					</div>
 				</div>
 			</div>

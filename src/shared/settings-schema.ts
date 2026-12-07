@@ -15,7 +15,6 @@ const program = z
 	.object({
 		locale: z.string().catch("en-US"),
 		theme: z.string().catch("default"),
-		autoUpdate: z.boolean().catch(false),
 		checkUpdatesApp: z.boolean().catch(true),
 		checkUpdatesLanguage: z.boolean().catch(true),
 		updateChannel: z.string().catch("stable"),
@@ -29,7 +28,6 @@ const program = z
 	.catch({
 		locale: "en-US",
 		theme: "default",
-		autoUpdate: false,
 		checkUpdatesApp: true,
 		checkUpdatesLanguage: true,
 		updateChannel: "stable",
@@ -92,7 +90,10 @@ const tracker = z
 		fps: fpsMode.catch(100 as FPSMode),
 		mode: sensorMode.catch(2 as SensorMode),
 		dynamicCalibration: z.array(sensorAutoCorrection).catch(["accel"] as SensorAutoCorrection[]),
-		emulatedFeet: z.boolean().catch(false),
+		emulatedFeet: z
+			.boolean()
+			.catch(false)
+			.transform(() => false),
 		heartbeat: z.number().min(0).catch(2000),
 		buttonDebounce: z.number().min(0).catch(100),
 	})

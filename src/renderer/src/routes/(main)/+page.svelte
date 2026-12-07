@@ -38,6 +38,7 @@
 	// spread trackers over two columns, alternating
 	const leftColumn = $derived($connectedTrackers.filter((_, i) => i % 2 === 0));
 	const rightColumn = $derived($connectedTrackers.filter((_, i) => i % 2 === 1));
+	const stoppingErroredSession = $derived($sessionState.status === "error" && !$sessionState.requestedEnabled);
 	const statusLabel = $derived.by(() => {
 		if ($sessionState.status === "starting")
 			return $t($sessionState.phase === "searching" ? "home.searching" : "home.starting");
@@ -49,7 +50,7 @@
 		const labels = {
 			off: "home.disconnected",
 			stopping: "home.stopping",
-			error: "home.session_error",
+			error: stoppingErroredSession ? "home.retry_stop" : "home.session_error",
 		} as const;
 		return $t(labels[$sessionState.status]);
 	});
@@ -64,7 +65,7 @@
 	}
 
 	function toggleTracking() {
-		if ($sessionState.status === "error" && !$sessionState.requestedEnabled) {
+		if (stoppingErroredSession) {
 			void stopInterpreting().catch((err) => error(["backend"], `Failed to stop tracking: ${err}`));
 			return;
 		}
@@ -137,12 +138,16 @@
 		<button
 			class="power-button hoverable"
 			class:connected={$sessionState.status === "on"}
-			aria-label={$sessionState.status === "error" && !$sessionState.requestedEnabled
-				? $t("home.retry_stop")
-				: statusLabel}
+			class:busy={$sessionState.status === "starting" || $sessionState.status === "stopping"}
+			class:errored={$sessionState.status === "error"}
+			aria-label={statusLabel}
 			onclick={toggleTracking}
 		>
-			<Icon class="text-white" icon="ri:shut-down-line" width={40} />
+			{#if stoppingErroredSession}
+				<Icon class="text-white" icon="ri:restart-line" width={40} />
+			{:else}
+				<Icon class="text-white" icon="ri:shut-down-line" width={40} />
+			{/if}
 		</button>
 
 		<div class="flex flex-col gap-1">
@@ -243,6 +248,15 @@
 
 	.power-button.connected::before {
 		background: rgba(0, 0, 0, 0.2);
+	}
+
+	.power-button.busy {
+		opacity: 0.7;
+	}
+
+	.power-button.errored {
+		box-shadow: 0 0 0 2px rgba(240, 93, 56, 0.7);
+		cursor: pointer;
 	}
 
 	.power-button::before {

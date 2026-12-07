@@ -79,7 +79,8 @@
 				}
 			},
 			"error": {
-				"power_off_failed": "Failed to power off {{name}}: {{error}}"
+				"power_off_failed": "Failed to power off {{name}}: {{error}}",
+				"power_off_not_supported": "{{name}} does not support being powered off remotely."
 			},
 			"status": {
 				"text": "Status:",
@@ -171,7 +172,8 @@
 				"communication": "Communication:",
 				"switch_ble": "Switch to Bluetooth LE",
 				"switch_serial": "Switch to serial / GX dongle",
-				"power_off": "Power off tracker"
+				"power_off": "Power off tracker",
+				"power_off_unavailable": "Powering off these trackers is unsupported."
 			},
 			"stats": {
 				"title": "Tracker stats",

@@ -9,7 +9,7 @@ import { mainBuildOptions, preloadBuildOptions } from "./esbuild.config.mjs";
 const require = createRequire(import.meta.url);
 const electronBinary = require("electron");
 
-const DEV_SERVER_URL = process.env.VITE_DEV_SERVER_URL ?? "http://localhost:5173";
+const DEV_SERVER_URL = process.env.VITE_DEV_SERVER_URL ?? "http://localhost:5174";
 
 let electronProcess;
 let shuttingDown = false;

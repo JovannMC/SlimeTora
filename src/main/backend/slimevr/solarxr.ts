@@ -41,8 +41,6 @@ function diagnosticStatus(status: TrackerStatus): string {
 			return "disconnected";
 		case "OK":
 			return "ok";
-		case "BUSY":
-			return "busy";
 		case "ERROR":
 			return "error";
 		default:

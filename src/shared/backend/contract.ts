@@ -98,6 +98,7 @@ export interface SessionOptions {
 export interface PowerOffResult {
 	deviceId: string;
 	success: boolean;
+	skipped?: boolean;
 	error?: string;
 }
 

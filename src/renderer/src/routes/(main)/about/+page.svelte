@@ -82,7 +82,7 @@
 			author: "sim1222",
 		},
 		{ name: "slimevr-node", link: "https://github.com/SlimeVR/slimevr-node", author: "SlimeVR" },
-		{ name: "MoSlime", link: "https://MoSlime/MoSlime", author: "MoSlime" },
+		{ name: "MoSlime", link: "https://github.com/MoSlime/MoSlime", author: "MoSlime" },
 		{ name: "Onboarding media", link: "https://github.com/SlimeVR/SlimeVR-Server", author: "SlimeVR" },
 	];
 </script>

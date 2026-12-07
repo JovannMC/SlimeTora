@@ -3,7 +3,7 @@
 	"private": true,
 	"type": "module",
 	"scripts": {
-		"dev": "vite --port 5173 --strictPort",
+		"dev": "vite --port 5174 --strictPort",
 		"build": "vite build",
 		"typecheck": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --threshold error"
 	},

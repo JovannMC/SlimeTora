@@ -10,6 +10,7 @@
 	import { stopInterpreting } from "#lib/backend/index";
 	import { error, info } from "#lib/log/index";
 	import { program } from "#lib/store/settings";
+	import { TrackerModel } from "#lib/types/tracker";
 	import { onMount } from "svelte";
 	import { invoke } from "#lib/api/backend.ts";
 	import { ToastManager } from "#lib/util/toast.svelte.ts";
@@ -79,10 +80,24 @@
 
 	async function powerOffTrackers() {
 		if (poweringOff) return;
-		const deviceIds = [
-			...new Set($connectedTrackers.map((tracker) => tracker.id.slice(0, tracker.id.lastIndexOf(":")))),
-		];
-		const displayNames = $connectedTrackers.map((tracker) => tracker.name).join(", ");
+		const powerable = $connectedTrackers.filter((tracker) => tracker.tracker_type !== TrackerModel.Wired);
+		const deviceIds = [...new Set(powerable.map((tracker) => tracker.id.slice(0, tracker.id.lastIndexOf(":"))))];
+		const displayNames = powerable.map((tracker) => tracker.name).join(", ");
+
+		const wiredNames = $connectedTrackers
+			.filter((tracker) => tracker.tracker_type === TrackerModel.Wired)
+			.map((tracker) => tracker.name);
+
+		if (deviceIds.length === 0) {
+			ToastManager.add({
+				type: "info",
+				message: $t("home.card.error.power_off_not_supported", { name: wiredNames.join(", ") }),
+			});
+			return;
+		}
+
+		if (wiredNames.length > 0)
+			info(["trackers", "card"], `Skipping wired trackers for power-off: ${wiredNames.join(", ")}`);
 
 		poweringOff = true;
 		const clearExpectedPowerOff = expectTrackerPowerOff(deviceIds);

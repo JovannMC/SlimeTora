@@ -13,7 +13,7 @@
 	import { t } from "#lib/lang/index";
 	import { connectedTrackers, saveTrackerConfig, type Tracker } from "#lib/store/index";
 	import { ConnectionMode } from "#lib/types/connection";
-	import { SensorAutoCorrection as LocalAutoCorrection } from "#lib/types/tracker";
+	import { SensorAutoCorrection as LocalAutoCorrection, TrackerModel } from "#lib/types/tracker";
 	import type { TrackerSettings as DeviceSettings } from "haritorax-interpreter";
 	import Button from "#lib/components/settings/Button.svelte";
 	import Select from "#lib/components/settings/Select.svelte";
@@ -320,6 +320,14 @@
 
 	async function powerOff() {
 		if (!trackerData) return;
+		if (trackerData.tracker_type === TrackerModel.Wired) {
+			ToastManager.add({
+				type: "info",
+				message: $t("home.per_tracker.info.power_off_unavailable"),
+			});
+			return;
+		}
+
 		const deviceId = trackerDeviceId(trackerData.id);
 		const clearExpectedPowerOff = expectTrackerPowerOff([deviceId]);
 		try {
@@ -330,10 +338,10 @@
 			clearExpectedPowerOff();
 			error(["trackers", "settings"], `Failed to power off ${trackerData.id}: ${String(err)}`);
 			ToastManager.add({ type: "error", message: String(err) });
-		} finally {
-			clearExpectedPowerOff();
 		}
 	}
+
+	const powerOffSupported = $derived(trackerData?.tracker_type !== TrackerModel.Wired);
 
 	function setCorrection(kind: DeviceSettings["sensorAutoCorrection"][number], enabled: boolean) {
 		const current = trackerData;
@@ -434,12 +442,15 @@
 					onClick={() => switchConnection(nextConnection)}
 					disabled={saving}
 				/>
-				<Button
-					label={$t("home.per_tracker.info.power_off")}
-					background="primary"
-					icon="ri:shut-down-line"
-					onClick={powerOff}
-				/>
+				<Tooltip content={$t("home.per_tracker.info.power_off_unavailable")} position="up" allowShow={!powerOffSupported}>
+					<Button
+						label={$t("home.per_tracker.info.power_off")}
+						background="primary"
+						icon="ri:shut-down-line"
+						onClick={powerOff}
+						disabled={saving || !powerOffSupported}
+					/>
+				</Tooltip>
 			</div>
 		</section>
 

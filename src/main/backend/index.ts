@@ -3,6 +3,7 @@ import type {
 	BackendEventName,
 	BackendEvents,
 	BackendSnapshot,
+	PowerOffResult,
 	SessionOptions,
 	SessionState,
 } from "$shared/backend/contract";
@@ -30,6 +31,7 @@ import { debug, error, info, trace, warn } from "../log";
 import { getSetting } from "../store";
 import { createDiscoveryController } from "./discovery";
 import { createImuForwarding } from "./imu-forwarding";
+import { skippedPowerOffResult, supportsPowerOff } from "./power-off";
 import { createReconnectController, endpointIdentity } from "./reconnect";
 import { SlimeVRConnection } from "./slimevr/bridge";
 import { UdpBridge } from "./slimevr/udp";
@@ -808,7 +810,10 @@ export const backendCalls: BackendCalls = {
 		withBackend((instance) => {
 			const uniqueIds = [...new Set(Array.isArray(deviceIds) ? deviceIds : [deviceIds])];
 			return Promise.all(
-				uniqueIds.map(async (deviceId) => {
+				uniqueIds.map(async (deviceId): Promise<PowerOffResult> => {
+					const device = instance.getDevice(deviceId);
+					if (device && !supportsPowerOff(device.model)) return skippedPowerOffResult(deviceId);
+
 					try {
 						await instance.powerOff(deviceId);
 						return { deviceId, success: true };

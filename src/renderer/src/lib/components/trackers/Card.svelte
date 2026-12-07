@@ -9,6 +9,7 @@
 	import { sessionState } from "#lib/backend/state";
 	import { ConnectionMode } from "#lib/types/connection";
 	import { program } from "#lib/store/settings";
+	import { TrackerModel } from "#lib/types/tracker";
 	import { error, info } from "#lib/log/index";
 	import { ToastManager } from "#lib/util/toast.svelte";
 	import { t } from "#lib/lang/index";
@@ -61,20 +62,28 @@
 	async function powerOffTracker() {
 		if (poweringOff) return;
 		const deviceId = id.slice(0, id.lastIndexOf(":"));
+		if (tracker?.tracker_type === TrackerModel.Wired) {
+			ToastManager.add({
+				type: "info",
+				message: $t("home.card.error.power_off_not_supported", { name: displayName }),
+			});
+			return;
+		}
+
 		poweringOff = true;
-		const clearExpectedPowerOff = expectTrackerPowerOff([deviceId]);
+		const releaseExpectedPowerOff = expectTrackerPowerOff([deviceId, id]);
 		try {
 			const [result] = await invoke("powerOff", deviceId);
 			if (!result?.success) throw new Error(result?.error ?? `power off failed for ${deviceId}`);
 			info(["trackers", "card"], `Powered off tracker device: ${displayName} (${deviceId})`);
 		} catch (err) {
-			clearExpectedPowerOff();
 			error(["trackers", "card"], `Failed to power off tracker ${deviceId}: ${String(err)}`);
 			ToastManager.add({
 				type: "error",
 				message: $t("home.card.error.power_off_failed", { name: displayName, error: String(err) }),
 			});
 		} finally {
+			releaseExpectedPowerOff();
 			poweringOff = false;
 		}
 	}
@@ -130,6 +139,9 @@
 				class="rounded-md p-1 hover:bg-secondary/20 active:bg-secondary/10 disabled:opacity-50"
 				disabled={poweringOff}
 				aria-label={$t("home.card.power_off", { name: displayName })}
+				title={tracker?.tracker_type === TrackerModel.Wired
+					? $t("home.card.error.power_off_not_supported", { name: displayName })
+					: undefined}
 				onclick={powerOffTracker}
 			>
 				<Icon icon="ri:shut-down-line" width={18} class="text-text-alt" />

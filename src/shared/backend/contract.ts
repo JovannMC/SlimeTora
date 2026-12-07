@@ -71,6 +71,8 @@ export interface SessionState {
 	connectedTrackers?: number;
 	slimevrConnected?: boolean;
 	slimevrTransport?: "solarxr" | "udp";
+	slimevrFallback?: "probe-timeout" | "rejected" | "requested";
+	slimevrUdpActions?: boolean;
 	slimevrDiagnostics?: Record<string, SlimeVRTrackerDiagnostic>;
 	error?: string;
 }

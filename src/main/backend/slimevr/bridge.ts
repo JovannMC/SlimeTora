@@ -7,7 +7,14 @@ import type { UdpBridge } from "./udp.js";
 
 type UdpTransport = Pick<
 	UdpBridge,
-	"serverConnected" | "deviceConnected" | "deviceDisconnected" | "imu" | "battery" | "sendUserAction" | "dispose"
+	| "serverConnected"
+	| "supportsUserActions"
+	| "deviceConnected"
+	| "deviceDisconnected"
+	| "imu"
+	| "battery"
+	| "sendUserAction"
+	| "dispose"
 >;
 
 type UdpDevice = {
@@ -24,7 +31,7 @@ type ConnectionOptions = {
 	onState: () => void;
 	onSolarXRState: (state: SolarXRState) => void;
 	onResetStarted: () => void;
-	onFallback: () => void;
+	onFallback: (reason: "probe-timeout" | "rejected") => void;
 	onError: (error: unknown) => void;
 	probeMs?: number;
 };
@@ -35,11 +42,20 @@ export class SlimeVRConnection {
 	#udpDevices = new Map<string, UdpDevice>();
 	#probe?: ReturnType<typeof setTimeout>;
 	#mode?: "solarxr" | "udp";
+	#fallback?: "probe-timeout" | "rejected" | "requested";
+	#settings?: SlimeVRSettings;
 
 	constructor(private readonly options: ConnectionOptions) {
 		this.#solarxr = new SolarXRBridge(
 			(state) => {
-				if (state.status === "ready" || state.status === "rejected") this.#clearProbe();
+				if (state.status === "ready") {
+					this.#fallback = undefined;
+					this.#clearProbe();
+					this.#udpDevices.clear();
+				} else if (state.status === "rejected") {
+					this.#handleRejection();
+				}
+
 				options.onSolarXRState(state);
 				options.onState();
 			},
@@ -57,13 +73,24 @@ export class SlimeVRConnection {
 		return this.#mode;
 	}
 
+	get fallback(): "probe-timeout" | "rejected" | "requested" | undefined {
+		return this.#fallback;
+	}
+
+	get udpActions(): boolean | undefined {
+		return this.#mode === "udp" ? this.#udp?.supportsUserActions : undefined;
+	}
+
 	get diagnostics() {
 		return this.#mode === "solarxr" ? this.#solarxr.diagnostics : undefined;
 	}
 
 	start(settings: SlimeVRSettings): void {
 		if (this.#mode) return;
+		this.#settings = settings;
+		this.#udpDevices.clear();
 		if (settings.transport === "udp") {
+			this.#fallback = "requested";
 			this.#startUdp(settings.udp);
 			return;
 		}
@@ -71,12 +98,11 @@ export class SlimeVRConnection {
 		if (settings.transport === "auto") {
 			this.#probe = setTimeout(() => {
 				this.#probe = undefined;
+				if (this.#mode !== "solarxr") return;
+
+				this.#fallback = "probe-timeout";
 				this.#solarxr.dispose();
-
-				this.#startUdp(settings.udp);
-				this.options.onFallback();
-
-				for (const device of this.#udpDevices.values()) void this.#initializeUdp(device);
+				this.#switchToUdp(settings.udp, "probe-timeout");
 			}, this.options.probeMs ?? 5000);
 		}
 		this.#solarxr.start(settings.solarxr);
@@ -84,7 +110,8 @@ export class SlimeVRConnection {
 
 	imu(sample: ImuSample, snapshot: DeviceSnapshot): void {
 		if (this.#mode === "solarxr") this.#solarxr.imu(sample, snapshot);
-		if (!this.#probe && this.#mode !== "udp") return;
+		// buffer samples while a SolarXR probe is running (they are replayed if we fall back) or while on UDP
+		if (this.#mode !== "udp" && !this.#probe) return;
 
 		let device = this.#udpDevices.get(sample.deviceId);
 		if (!device) {
@@ -134,6 +161,8 @@ export class SlimeVRConnection {
 	async dispose(): Promise<void> {
 		this.#clearProbe();
 		this.#mode = undefined;
+		this.#fallback = undefined;
+		this.#settings = undefined;
 		this.#solarxr.dispose();
 
 		const udp = this.#udp;
@@ -142,10 +171,26 @@ export class SlimeVRConnection {
 		await udp?.dispose();
 	}
 
+	#handleRejection(): void {
+		if (this.#settings?.transport !== "auto" || this.#mode !== "solarxr") return;
+
+		const endpoint = this.#settings.udp;
+		this.#fallback = "rejected";
+		this.#clearProbe();
+		this.#solarxr.dispose();
+		this.#switchToUdp(endpoint, "rejected");
+	}
+
+	#switchToUdp(endpoint: SlimeVREndpoint, reason: "probe-timeout" | "rejected"): void {
+		this.#startUdp(endpoint);
+		this.options.onFallback(reason);
+
+		for (const device of this.#udpDevices.values()) void this.#initializeUdp(device);
+	}
+
 	#clearProbe(): void {
 		clearTimeout(this.#probe);
 		this.#probe = undefined;
-		if (this.#mode === "solarxr") this.#udpDevices.clear();
 	}
 
 	#startUdp(endpoint: SlimeVREndpoint): void {

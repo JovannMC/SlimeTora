@@ -34,6 +34,16 @@
 		"session_error": "Tracker error",
 		"retry_stop": "Retrying to stop trackers…",
 		"slimevr_not_found": "Not connected to SlimeVR",
+		"slimevr_udp_reason": {
+			"requested": "Connected to SlimeVR over UDP transport.",
+			"probe-timeout": "SolarXR was unreachable, so falling back to UDP transport.",
+			"no_solarxr": "This SlimeVR Server version doesn't support SolarXR, so falling back to UDP transport.",
+			"rejected": "SlimeVR Server responded with disabled SolarXR driver support, so falling back to UDP transport."
+		},
+		"slimevr_udp_limitation": {
+			"actions_diagnostics": "User actions (resets & pause) and diagnostics on tracker cards are not supported.",
+			"diagnostics": "Diagnostics on the tracker cards are not supported."
+		},
 		"count": "{{value}} connected trackers",
 		"onboarding": "Open onboarding",
 		"none": "No trackers found! Maybe connect some :)",

@@ -1,7 +1,7 @@
 import { invoke, listen } from "#lib/api/backend";
 import { isBridgeAvailable } from "#lib/api/bridge";
 import { t } from "#lib/lang/index";
-import { error, info } from "#lib/log/index";
+import { error, info, warn } from "#lib/log/index";
 import { confirmBleDevice } from "#lib/store/ble-devices";
 import { connectedTrackers, knownTrackers, saveTrackerConfig, type BatteryData, type Tracker } from "#lib/store/index";
 import {
@@ -14,7 +14,7 @@ import { ChargeStatus } from "#lib/types/tracker";
 import { serialFromBleName } from "#lib/util/index";
 import { ToastManager } from "#lib/util/toast.svelte";
 import { browser } from "$app/env";
-import type { UserActionName } from "$shared/backend/contract";
+import type { SessionState, UserActionName } from "$shared/backend/contract";
 import type {
 	BatteryInfo,
 	TrackerSettings as DeviceSettings,
@@ -25,7 +25,7 @@ import { Quaternion as BetterQuaternion } from "quaternion";
 import { get } from "svelte/store";
 import { classifyBackendError } from "./error-reporting";
 import { MAG_FROM_LIBRARY, MODE_FROM_LIBRARY, MODEL_FROM_LIBRARY } from "./mapping";
-import { backendSnapshot } from "./state";
+import { backendSnapshot, sessionState } from "./state";
 
 function updateTracker(trackerId: string, change: (tracker: Tracker) => Tracker) {
 	connectedTrackers.update((prev) => {
@@ -140,10 +140,16 @@ function onButton(deviceId: string, trackerId: string | undefined, button: "main
 		const action: UserActionName | undefined = pressCount >= 4 ? "PauseTracking" : actions[pressCount];
 
 		if (action) {
-			info(
-				["backend", "notifications"],
-				`Sending action ${action} from ${pressCount} ${pressCount === 1 ? "press" : "presses"}: ${tracker}`,
-			);
+			const presses = `${pressCount} ${pressCount === 1 ? "press" : "presses"}`;
+			// only the post-rewrite UDP server ignores USER_ACTION; a pre-rewrite server applies it,
+			// and until we can tell the two apart (slimevrUdpActions is undefined) say nothing
+			const { slimevrTransport, slimevrUdpActions } = get(sessionState);
+			if (slimevrTransport === "udp" && slimevrUdpActions === false)
+				warn(
+					["backend", "notifications"],
+					`Action ${action} (${presses}) sent over UDP, which this server does not apply: ${tracker}`,
+				);
+			else info(["backend", "notifications"], `Sending action ${action} from ${presses}: ${tracker}`);
 			invoke("sendUserAction", deviceId, action).catch((err) =>
 				error(["backend", "notifications"], `Failed to send action ${action}: ${err}`),
 			);
@@ -287,6 +293,44 @@ export function expectTrackerPowerOff(deviceIds: string[]): (deviceIdsToClear?: 
 	};
 }
 
+const TRANSPORT_GRACE_MS = 1500;
+let transportToastId: number | undefined;
+let transportToastKey: string | undefined;
+let transportToastTimer: ReturnType<typeof setTimeout> | undefined;
+
+// tells the user if we are connected to SlimeVR over UDP and if it doesn't support resets, pause, or diagnostics
+function syncTransportNotice(state: SessionState): void {
+	clearTimeout(transportToastTimer);
+	transportToastTimer = undefined;
+
+	const onUdp = state.status === "on" && state.slimevrTransport === "udp";
+	const actions = state.slimevrUdpActions;
+	if (onUdp && actions === undefined) {
+		transportToastTimer = setTimeout(() => syncTransportNotice(get(sessionState)), TRANSPORT_GRACE_MS);
+		return;
+	}
+
+	const key = onUdp ? `${state.slimevrFallback ?? "requested"}:${actions}` : undefined;
+	if (key === transportToastKey) return;
+
+	transportToastKey = key;
+	if (transportToastId !== undefined) ToastManager.remove(transportToastId);
+	transportToastId = undefined;
+	if (key === undefined) return;
+
+	const rewrite = actions === false;
+	const reason = state.slimevrFallback ?? "requested";
+	const reasonKey = rewrite || reason === "requested" ? reason : "no_solarxr";
+
+	transportToastId = ToastManager.add({
+		type: rewrite ? "warning" : "info",
+		message: `${get(t)(`home.slimevr_udp_reason.${reasonKey}`)} ${get(t)(
+			`home.slimevr_udp_limitation.${rewrite ? "actions_diagnostics" : "diagnostics"}`,
+		)}`,
+		disappearing: false,
+	});
+}
+
 export function attachNotifications(): () => void {
 	let disposed = false;
 	let fastData: boolean | undefined;
@@ -376,6 +420,7 @@ export function attachNotifications(): () => void {
 		listen("error", ({ error: err }) => backendErrorToast(err)),
 	];
 
+	const unsubscribeSession = sessionState.subscribe(syncTransportNotice);
 	const unsubscribeSnapshot = backendSnapshot.subscribe((snapshot) => {
 		if (disposed || snapshot.revision < 0) return;
 		syncDevices(snapshot.devices);
@@ -396,6 +441,8 @@ export function attachNotifications(): () => void {
 
 	return () => {
 		disposed = true;
+		clearTimeout(transportToastTimer);
+		unsubscribeSession();
 		unsubscribeSnapshot();
 		unsubscribeProgram();
 		unsubscribeTrackerSettings();

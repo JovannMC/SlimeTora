@@ -59,17 +59,31 @@ const dongleSlots = new Map<string, Record<string, "paired" | "unpaired">>();
 const connecting = new Map<string, Promise<void>>();
 const uiImuForwarding = createImuForwarding();
 let activeOptions: SessionOptions | undefined;
+let solarxrRejectionLogged = false;
 const slimevr = new SlimeVRConnection({
 	createUdp: (endpoint, onState) => new UdpBridge(endpoint, onState),
 	onState: () => {
 		if (enabled) publishSession(sessionState.status, sessionState.error);
 	},
 	onSolarXRState: (state) => {
-		if (state.status === "rejected") warn(["backend", "slimevr"], `SolarXR handshake rejected (${state.reason})`);
+		if (state.status === "rejected") {
+			if (!solarxrRejectionLogged) {
+				solarxrRejectionLogged = true;
+				warn(["backend", "slimevr"], `SolarXR handshake rejected (${state.reason})`);
+			}
+		} else {
+			solarxrRejectionLogged = false;
+		}
 		if (state.status === "disconnected") debug(["backend", "slimevr"], state.reason);
 	},
 	onResetStarted: () => send("slimevr-reset", {}),
-	onFallback: () => info(["backend", "slimevr"], "SolarXR unavailable, using UDP"),
+	onFallback: (reason) =>
+		warn(
+			["backend", "slimevr"],
+			reason === "rejected"
+				? "SolarXR handshake rejected, falling back to UDP"
+				: "SolarXR did not respond, falling back to UDP",
+		),
 	onError: (err) => error(["backend", "slimevr"], String(err)),
 });
 
@@ -297,6 +311,8 @@ function publishSession(
 		connectedTrackers: liveTrackers.size,
 		slimevrConnected: slimevr.serverConnected,
 		slimevrTransport: slimevr.transport,
+		slimevrFallback: slimevr.fallback,
+		slimevrUdpActions: slimevr.udpActions,
 		slimevrDiagnostics: slimevr.diagnostics,
 		...(failure === undefined ? {} : { error: failure instanceof Error ? failure.message : String(failure) }),
 	};

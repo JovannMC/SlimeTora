@@ -3,6 +3,8 @@ import type { SlimeVREndpoint } from "$shared/slimevr-settings";
 import { MACAddress, Quaternion, Vector } from "@slimevr/common";
 import {
 	BoardType,
+	DeviceBoundHeartbeatPacket,
+	DeviceBoundPingPacket,
 	FirmwareFeatureFlags,
 	MCUType,
 	RotationDataType,
@@ -35,15 +37,20 @@ export function macFromSerial(serial: string): MACAddress {
 interface EmulatedDevice {
 	tracker: EmulatedTracker;
 	sensors: EmulatedSensor[];
-	signalStrengths: (number | undefined)[];
+	signalStrength?: number;
 }
 
 type ServerState = "searching" | "connected" | "disconnected" | "error";
+
+const LEGACY_HEARTBEAT = DeviceBoundHeartbeatPacket.type;
+const SERVER_PING = DeviceBoundPingPacket.type;
 
 export class UdpBridge {
 	readonly #devices = new Map<string, EmulatedDevice>();
 	readonly #operations = new Map<string, Promise<void>>();
 	readonly #serverStates = new Map<string, ServerState>();
+	// undefined until the first keepalive packet arrives, then true for pre-rewrite servers and false for post-rewrite servers
+	#userActions?: boolean;
 
 	constructor(
 		private readonly endpoint: SlimeVREndpoint,
@@ -99,6 +106,21 @@ export class UdpBridge {
 			tracker.on("searching-for-server", () => setState("searching"));
 			tracker.on("connected-to-server", () => setState("connected"));
 			tracker.on("disconnected-from-server", () => setState("disconnected"));
+			const resolveGeneration = (legacy: boolean) => {
+				if (this.#userActions !== undefined) return;
+				this.#userActions = legacy;
+				info(
+					["backend", "slimevr"],
+					legacy
+						? "SlimeVR server applies user actions over UDP (pre-rewrite detected)"
+						: "SlimeVR server ignores user actions over UDP (rewrite detected)",
+				);
+				this.onState();
+			};
+			tracker.on("incoming-packet", (packet) => {
+				if (packet.type === LEGACY_HEARTBEAT) resolveGeneration(true);
+				else if (packet.type === SERVER_PING) resolveGeneration(false);
+			});
 
 			let initialized = false;
 			try {
@@ -109,7 +131,7 @@ export class UdpBridge {
 				for (let i = 0; i < device.imuCount; i++)
 					sensors.push(await tracker.addSensor(SensorType.UNKNOWN, SensorStatus.OK));
 
-				this.#devices.set(device.deviceId, { tracker, sensors, signalStrengths: [] });
+				this.#devices.set(device.deviceId, { tracker, sensors });
 				setState("searching");
 
 				info(["backend", "slimevr"], `Emulating ${device.deviceId} with MAC ${mac}`);
@@ -140,6 +162,10 @@ export class UdpBridge {
 		return [...this.#serverStates.values()].some((state) => state === "connected");
 	}
 
+	get supportsUserActions(): boolean | undefined {
+		return this.#userActions;
+	}
+
 	imu(sample: ImuSample, snapshot: DeviceSnapshot): void {
 		const device = this.#devices.get(sample.deviceId);
 		const index = Number(sample.trackerId.slice(sample.deviceId.length + 1));
@@ -151,12 +177,11 @@ export class UdpBridge {
 		if (
 			signalStrength !== undefined &&
 			Number.isFinite(signalStrength) &&
-			device.signalStrengths[index] !== signalStrength
+			device.signalStrength !== signalStrength
 		) {
-			const clampedSignalStrength = Math.max(-127, Math.min(127, Math.round(signalStrength)));
-			device.signalStrengths[index] = signalStrength;
+			device.signalStrength = signalStrength;
 			sensor
-				.sendSignalStrength(clampedSignalStrength)
+				.sendSignalStrength(Math.max(-127, Math.min(127, Math.round(signalStrength))))
 				.catch((err) => error(["backend", "slimevr"], `Failed to send signal strength: ${String(err)}`));
 		}
 
@@ -188,6 +213,7 @@ export class UdpBridge {
 	}
 
 	async dispose(): Promise<void> {
+		this.#userActions = undefined;
 		const devices = new Set([...this.#devices.keys(), ...this.#operations.keys()]);
 		await Promise.all([...devices].map((deviceId) => this.deviceDisconnected(deviceId)));
 	}

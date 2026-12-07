@@ -311,6 +311,7 @@
 		},
 		"tracker": {
 			"title": "Tracker Settings",
+			"customized": "{{count}} connected tracker(s) override these settings",
 			"fps": {
 				"name": "FPS transfer rate",
 				"tooltip": "Select how many times the trackers send data per second. 50 FPS may be more stable on Bluetooth and use less battery, but isn't as smooth as 100 FPS.",

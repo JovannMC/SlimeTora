@@ -442,7 +442,11 @@
 					onClick={() => switchConnection(nextConnection)}
 					disabled={saving}
 				/>
-				<Tooltip content={$t("home.per_tracker.info.power_off_unavailable")} position="up" allowShow={!powerOffSupported}>
+				<Tooltip
+					content={$t("home.per_tracker.info.power_off_unavailable")}
+					position="up"
+					allowShow={!powerOffSupported}
+				>
 					<Button
 						label={$t("home.per_tracker.info.power_off")}
 						background="primary"

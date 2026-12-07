@@ -1,7 +1,7 @@
 <script lang="ts">
 	import Icon from "@iconify/svelte";
 	import { sessionState } from "#lib/backend/state";
-	import { isOn } from "#lib/store/index";
+	import { connectedTrackers, isOn, knownTrackers } from "#lib/store/index";
 	import { restartRequired, tracker } from "#lib/store/settings";
 	import { FPSMode, SensorAutoCorrection, SensorMode } from "#lib/types/tracker";
 	import { t } from "#lib/lang/index";
@@ -15,6 +15,11 @@
 		{ kind: SensorAutoCorrection.Gyro, label: "settings.tracker.sensor_auto_correction.gyroscope" },
 		{ kind: SensorAutoCorrection.Mag, label: "settings.tracker.sensor_auto_correction.magnetometer" },
 	];
+
+	const customizedConnected = $derived.by(() => {
+		const customized = new Set($knownTrackers.filter((saved) => saved.settings).map((saved) => saved.id));
+		return new Set($connectedTrackers.filter((tracker) => customized.has(tracker.id)).map((tracker) => tracker.id));
+	});
 
 	function markRestartRequired() {
 		if ($isOn && ($sessionState.status === "starting" || $sessionState.status === "on")) {
@@ -45,6 +50,12 @@
 		<Icon icon="ri:compass-3-line" class="text-secondary" width={28} />
 		{$t("settings.tracker.title")}
 	</h2>
+
+	{#if customizedConnected.size > 0}
+		<p class="mb-6 rounded-md bg-quaternary/60 p-3 text-sm text-text-alt">
+			{$t("settings.tracker.customized", { count: customizedConnected.size })}
+		</p>
+	{/if}
 
 	<div class="grid grid-cols-1 gap-8 md:grid-cols-2">
 		<div class="flex flex-col gap-4">

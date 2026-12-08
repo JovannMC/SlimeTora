@@ -2,12 +2,10 @@
 	import { page } from "$app/state";
 	import { goto } from "$app/navigation";
 	import { untrack } from "svelte";
-	import { onMount } from "svelte";
 	import Icon from "@iconify/svelte";
 	import { invoke } from "#lib/api/backend";
 	import { backendSnapshot } from "#lib/backend/state";
 	import { expectTrackerPowerOff } from "#lib/backend/notifications";
-	import type { BackendSnapshot } from "$shared/backend/contract";
 	import { error, info } from "#lib/log/index";
 	import { ToastManager } from "#lib/util/toast.svelte";
 	import { t } from "#lib/lang/index";
@@ -58,8 +56,6 @@
 	let saving = $state(false);
 
 	let latency: number | undefined = $state();
-	let liveSnapshot: BackendSnapshot | undefined = $state();
-	let refreshingStats = false;
 	let autoLoadedId: string | undefined;
 	const deviceSnapshot = $derived(
 		$backendSnapshot.devices.find(
@@ -68,16 +64,9 @@
 	);
 	const liveTrackerData = $derived($connectedTrackers.find((tracker) => tracker.id === trackerId));
 	const trackerSnapshot = $derived(deviceSnapshot?.trackers.find((item) => item.trackerId === trackerId));
-	const liveTracker = $derived(
-		liveSnapshot?.devices
-			.find((device) => device.deviceId === (trackerData ? trackerDeviceId(trackerData.id) : ""))
-			?.trackers.find((item) => item.trackerId === trackerId),
-	);
-	const rssi = $derived(liveTracker?.rssi ?? liveTrackerData?.data.rssi ?? trackerSnapshot?.rssi);
-	const sensorRssi = $derived(
-		liveTracker?.sensorRssi ?? liveTrackerData?.data.sensorRssi ?? trackerSnapshot?.sensorRssi,
-	);
-	const magStatus = $derived(liveTracker?.mag ?? liveTrackerData?.data.magnetometer ?? "unknown");
+	const rssi = $derived(liveTrackerData?.data.rssi ?? trackerSnapshot?.rssi);
+	const sensorRssi = $derived(liveTrackerData?.data.sensorRssi ?? trackerSnapshot?.sensorRssi);
+	const magStatus = $derived(liveTrackerData?.data.magnetometer ?? trackerSnapshot?.mag ?? "unknown");
 	const magStatusKey = $derived(magStatus.toLowerCase().replace("verybad", "very_bad"));
 	const nextConnection = $derived(
 		trackerData?.connection_mode === ConnectionMode.BLE ? ConnectionMode.Serial : ConnectionMode.BLE,
@@ -95,39 +84,38 @@
 		}
 	});
 
-	async function refreshStats(forceLatency = false) {
-		if (refreshingStats) return;
-		refreshingStats = true;
+	async function refreshLatency(forceLatency = false) {
+		const device = $backendSnapshot.devices.find(
+			(item) => item.deviceId === (trackerData ? trackerDeviceId(trackerData.id) : ""),
+		);
+		if (!device) {
+			latency = undefined;
+			return;
+		}
+
 		try {
-			const snapshot = await invoke("getSnapshot");
-			liveSnapshot = snapshot;
-			const currentDevice = snapshot.devices.find(
-				(device) => device.deviceId === (trackerData ? trackerDeviceId(trackerData.id) : ""),
+			latency = await invoke(
+				"getLatency",
+				device.endpointId,
+				forceLatency && device.connection === "ble" ? { force: true } : undefined,
 			);
-			latency = currentDevice
-				? await invoke(
-						"getLatency",
-						currentDevice.endpointId,
-						forceLatency && currentDevice.connection === "ble" ? { force: true } : undefined,
-					)
-				: undefined;
 		} catch {
 			latency = undefined;
-		} finally {
-			refreshingStats = false;
 		}
 	}
 
-	onMount(() => {
-		let active = true;
-		void refreshStats();
-		const timer = setInterval(() => {
-			if (active) void refreshStats();
-		}, 1000);
-		return () => {
-			active = false;
-			clearInterval(timer);
+	$effect(() => {
+		if (document.hidden) return;
+		const timer = setInterval(() => void refreshLatency(), 1000);
+		return () => clearInterval(timer);
+	});
+
+	$effect(() => {
+		const onChange = () => {
+			if (!document.hidden) void refreshLatency();
 		};
+		document.addEventListener("visibilitychange", onChange);
+		return () => document.removeEventListener("visibilitychange", onChange);
 	});
 
 	function trackerDeviceId(id: string): string {
@@ -277,7 +265,7 @@
 
 	async function refreshAll() {
 		await refreshTrackerSettings();
-		await refreshStats(true);
+		await refreshLatency(true);
 	}
 
 	async function resetSettings() {

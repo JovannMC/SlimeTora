@@ -420,9 +420,15 @@ export function attachNotifications(): () => void {
 				data: { ...prev.data, magnetometer: MAG_FROM_LIBRARY[status] },
 			}));
 		}),
-		listen("rssi", ({ deviceId, rssi }) => {
-			for (const tracker of trackersOfDevice(deviceId)) {
-				updateTracker(tracker.id, (prev) => ({ ...prev, data: { ...prev.data, rssi } }));
+		listen("rssi", ({ trackerId, deviceId, rssi, sensorRssi }) => {
+			const targets = trackerId
+				? trackersOfDevice(deviceId).filter((tracker) => tracker.id === trackerId)
+				: trackersOfDevice(deviceId);
+			for (const tracker of targets) {
+				updateTracker(tracker.id, (prev) => ({
+					...prev,
+					data: { ...prev.data, rssi, ...(sensorRssi === undefined ? {} : { sensorRssi }) },
+				}));
 			}
 		}),
 		listen("button", ({ deviceId, trackerId, button }) => {

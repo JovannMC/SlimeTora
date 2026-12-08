@@ -101,7 +101,7 @@ const reconnect = createReconnectController({
 		}),
 	isConnected: (endpointId) => openEndpoints.has(endpointId),
 	isTargetConnected: (target) =>
-		target.connection === "ble" && isDeviceStreaming(backend?.getDevice(target.identity)),
+		target.connection === "ble" && isDeviceStreaming(backend?.getDeviceView(target.identity)),
 	onError: (target, err, connectedThisSession) => {
 		if (connectedThisSession)
 			warn(["backend", "reconnect"], `Could not connect to ${target.identity}: ${String(err)}`);
@@ -112,7 +112,7 @@ function connectEndpoint(instance: HaritoraX, endpointId: string): Promise<void>
 	if (openEndpoints.has(endpointId)) return Promise.resolve();
 
 	const endpoint = instance.getEndpoints().find((item) => item.id === endpointId);
-	if (endpoint?.connection === "ble" && isDeviceStreaming(instance.getDevice(endpointIdentity(endpoint))))
+	if (endpoint?.connection === "ble" && isDeviceStreaming(backend?.getDeviceView(endpointIdentity(endpoint))))
 		return Promise.resolve();
 
 	const existing = connecting.get(endpointId);
@@ -138,7 +138,7 @@ function isDeviceStreaming(device: DeviceSnapshot | undefined): boolean {
 
 function bindReconnectTargets(): void {
 	for (const endpoint of backend?.getEndpoints() ?? []) reconnect.bind(endpoint);
-	for (const device of backend?.getDevices() ?? [])
+	for (const device of backend?.getDevicesView() ?? [])
 		if (device.connection === "ble")
 			reconnect.bindTarget({ connection: "ble", identity: device.deviceId }, device.endpointId);
 	reconnect.refresh();
@@ -325,7 +325,7 @@ function getSnapshot(): BackendSnapshot {
 		endpoints: backend?.getEndpoints() ?? [],
 		previewEndpoints,
 		connectedEndpointIds: [...openEndpoints],
-		devices: (backend?.getDevices() ?? []).map((device) => ({
+		devices: (backend?.getDevicesView() ?? []).map((device) => ({
 			...device,
 			trackers: device.trackers.map((tracker) => ({
 				...tracker,
@@ -377,13 +377,41 @@ async function createBackend(): Promise<HaritoraX> {
 	});
 	for (const event of BACKEND_EVENTS) {
 		if (event === "error" || event === "imu" || event === "button") continue;
-		backend.on(event, (payload) => {
-			if (!enabled || generation !== instanceGeneration) return;
-			if (event === "tracker:connected") noteTrackerConnected();
-			if (event === "device:connected")
+		if (event === "settings") {
+			backend.on("settings", ({ deviceId, settings }) => {
+				if (!enabled || generation !== instanceGeneration) return;
+				send(event, { deviceId, settings });
+			});
+			continue;
+		}
+		if (event === "device:connected") {
+			backend.on("device:connected", (payload) => {
+				if (!enabled || generation !== instanceGeneration) return;
+
 				void noteAnalyticsSetupChanged().catch((err) =>
 					warn(["analytics"], `Failed to record connected device setup: ${String(err)}`),
 				);
+				send(event, payload);
+			});
+			continue;
+		}
+		if (event === "mag") {
+			backend.on("mag", ({ trackerId, deviceId, status }) => {
+				if (!enabled || generation !== instanceGeneration) return;
+				send(event, { trackerId, deviceId, status });
+			});
+			continue;
+		}
+		if (event === "rssi") {
+			backend.on("rssi", ({ trackerId, deviceId, rssi, sensorRssi }) => {
+				if (!enabled || generation !== instanceGeneration) return;
+				send(event, { trackerId, deviceId, rssi, ...(sensorRssi === undefined ? {} : { sensorRssi }) });
+			});
+			continue;
+		}
+		backend.on(event, (payload) => {
+			if (!enabled || generation !== instanceGeneration) return;
+			if (event === "tracker:connected") noteTrackerConnected();
 			send(event, payload);
 		});
 	}
@@ -391,7 +419,7 @@ async function createBackend(): Promise<HaritoraX> {
 		if (enabled && generation === instanceGeneration) {
 			const serialized = serializeBackendError(event.error);
 			const trackerIds = event.endpointId
-				? (backend?.getDevices() ?? [])
+				? (backend?.getDevicesView() ?? [])
 						.filter((device) => device.endpointId === event.endpointId)
 						.flatMap((device) => device.trackers.map((tracker) => tracker.trackerId))
 						.join(", ")
@@ -479,7 +507,7 @@ async function createBackend(): Promise<HaritoraX> {
 
 		if (reason !== "timeout") return;
 
-		const device = backend?.getDevice(deviceId);
+		const device = backend?.getDeviceView(deviceId);
 		if (!device || device.connection !== "ble" || device.trackers.some((tracker) => tracker.connected)) return;
 		if (!openEndpoints.has(device.endpointId)) return;
 
@@ -510,12 +538,13 @@ async function createBackend(): Promise<HaritoraX> {
 	}
 
 	backend.on("device:disconnected", ({ deviceId }) => {
-		if (enabled && generation === instanceGeneration) slimevr.deviceDisconnected(deviceId);
+		if (enabled && generation !== instanceGeneration) return;
+		slimevr.deviceDisconnected(deviceId);
 	});
 	backend.on("imu", (sample) => {
 		if (!enabled || generation !== instanceGeneration) return;
 
-		const device = backend?.getDevice(sample.deviceId);
+		const device = backend?.getDeviceView(sample.deviceId);
 		if (!device) return;
 
 		if (liveTrackers.get(sample.trackerId) !== device.endpointId) {
@@ -532,7 +561,9 @@ async function createBackend(): Promise<HaritoraX> {
 		if (uiImuForwarding.shouldSend(sample.trackerId)) send("imu", sample);
 	});
 	backend.on("battery", (battery) => {
-		if (enabled && generation === instanceGeneration) slimevr.battery(battery);
+		if (enabled && generation !== instanceGeneration) return;
+		// `battery` fires before the `devices` that carries it, so forward it here and skip the cache write
+		slimevr.battery(battery);
 	});
 
 	info(["backend"], "haritorax-interpreter initialized");

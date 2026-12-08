@@ -94,8 +94,11 @@
 			for (const item of errors) {
 				if (item.id <= lastShownFileErrorId) continue;
 				ToastManager.add({
-					type: "error",
-					message: get(t)(`settings.file.${item.kind}_failed`, { error: item.detail }),
+					type: item.kind === "normalized" ? "warning" : "error",
+					message:
+						item.kind === "normalized"
+							? get(t)("settings.file.normalized", { backup: item.detail })
+							: get(t)(`settings.file.${item.kind}_failed`, { error: item.detail }),
 				});
 				lastShownFileErrorId = item.id;
 			}

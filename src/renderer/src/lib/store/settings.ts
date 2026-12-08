@@ -1,4 +1,4 @@
-import { load, type Store } from "#lib/api/store";
+import { load, storeMeta, type Store } from "#lib/api/store";
 import { error, info } from "#lib/log/index";
 import type { CustomTheme } from "$shared/ipc/channels";
 import { settingsSchema, type AppSettings } from "$shared/settings-schema";
@@ -11,7 +11,7 @@ export type TrackerSettings = AppSettings["tracker"];
 export type AdvancedSettings = AppSettings["advanced"];
 type SavedSettings = AppSettings;
 
-export type SettingsFileError = { kind: "load" | "save"; detail: string; id: number };
+export type SettingsFileError = { kind: "load" | "save" | "normalized"; detail: string; id: number };
 
 const defaultSettings = settingsSchema.parse({});
 
@@ -120,35 +120,53 @@ function normalizeSettings(value: unknown): SavedSettings {
 function reportFileError(kind: SettingsFileError["kind"], detail: string): void {
 	if (kind === "save" && detail === latestSaveError) return;
 	if (kind === "save") latestSaveError = detail;
-	error(["store", "settings"], `Failed to ${kind === "load" ? "load" : "save"} settings: ${detail}`);
+	if (kind === "normalized") info(["store", "settings"], `Settings were normalised, original kept at ${detail}`);
+	else error(["store", "settings"], `Failed to ${kind} settings: ${detail}`);
 	settingsFileErrors.update((items) => [...items.slice(-3), { kind, detail, id: ++errorSequence }]);
 }
 
+const RETRY_BASE_DELAY_MS = 1000;
+const RETRY_MAX_DELAY_MS = 5000;
+let retryTimer: ReturnType<typeof setTimeout> | undefined;
+let consecutiveFailures = 0;
 function scheduleSave(settings: SavedSettings): void {
 	if (!config || get(firstRun)) return;
 	pendingSettings = settings;
-	if (writing) return;
+	if (writing || retryTimer !== undefined) return;
+	void drainSaveQueue();
+}
+
+async function drainSaveQueue(): Promise<void> {
+	if (writing || !config) return;
 	writing = true;
-	void (async () => {
-		try {
-			while (pendingSettings && config) {
-				const latest = pendingSettings;
-				pendingSettings = undefined;
-				await config.set("settings", latest);
-				latestSaveError = "";
-			}
-		} catch (err) {
-			reportFileError("save", String(err));
-		} finally {
-			writing = false;
+	try {
+		while (pendingSettings && config) {
+			const latest = pendingSettings;
+			pendingSettings = undefined;
+			await config.set("settings", latest);
+			latestSaveError = "";
+			consecutiveFailures = 0;
 		}
-	})();
+	} catch (err) {
+		reportFileError("save", String(err));
+		consecutiveFailures++;
+		const delay = Math.min(RETRY_BASE_DELAY_MS * 2 ** (consecutiveFailures - 1), RETRY_MAX_DELAY_MS);
+		info(["store", "settings"], `Retrying settings save in ${delay}ms (attempt ${consecutiveFailures})`);
+		retryTimer = setTimeout(() => {
+			retryTimer = undefined;
+			if (pendingSettings) void drainSaveQueue();
+		}, delay);
+	} finally {
+		writing = false;
+	}
 }
 
 export const settingsLoaded = (async () => {
 	try {
 		config = await load("settings.json");
 		const loaded = await config.get<unknown>("settings");
+		const backup = storeMeta.get("settings.json")?.normalizedSettingsBackup;
+		if (backup) reportFileError("normalized", backup);
 		firstRun.set(loaded === undefined);
 		if (loaded !== undefined) {
 			const normalized = normalizeSettings(loaded);

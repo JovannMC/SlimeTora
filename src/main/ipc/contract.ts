@@ -11,6 +11,19 @@ import { backupSetting, deleteSetting, getSetting, setSetting } from "../store";
 import { checkApp, checkLanguages, getLanguages, openRelease } from "../updates";
 import { assertTrustedIpcSender, handleIpc } from "./security";
 
+function replacesKnownValue(stored: unknown, normalized: unknown): boolean {
+	if (typeof stored !== "object" || stored === null || Array.isArray(stored)) return false;
+	if (typeof normalized !== "object" || normalized === null || Array.isArray(normalized)) return false;
+
+	return Object.entries(normalized).some(([name, value]) => {
+		if (!(name in stored)) return false;
+		const previous = (stored as Record<string, unknown>)[name];
+		if (typeof value === "object" && value !== null && !Array.isArray(value))
+			return replacesKnownValue(previous, value);
+		return !isDeepStrictEqual(previous, value);
+	});
+}
+
 function getAppInfo(): AppInfo {
 	return {
 		version: __BUILD_VERSION__.release ? app.getVersion() : __BUILD_VERSION__.version,
@@ -73,19 +86,20 @@ export function registerIpcHandlers(): void {
 		if (typeof key !== "string") throw new Error("Invalid setting key");
 		if (key === "analytics.json") throw new Error("Analytics settings are private to the main process");
 		const saved = getSetting<Record<string, unknown>>(key, { backupCorrupt: true });
-		if (key === "settings.json" && saved !== undefined) {
-			const originalSettings = saved.settings;
-			const normalized = settingsSchema.parse(originalSettings);
-			if (!isDeepStrictEqual(normalized, originalSettings)) {
-				try {
-					const backup = backupSetting(key);
-					warn(["store", "settings"], `Invalid settings were preserved as ${backup}`);
-				} catch (err) {
-					throw new Error(`Invalid settings could not be backed up: ${String(err)}`, { cause: err });
-				}
-			}
+		if (key !== "settings.json" || saved === undefined) return saved;
+
+		const storedSettings = saved.settings;
+		const normalized = settingsSchema.parse(storedSettings);
+		if (isDeepStrictEqual(normalized, storedSettings)) return saved;
+		if (!replacesKnownValue(storedSettings, normalized)) return saved;
+
+		try {
+			const backup = backupSetting(key);
+			warn(["store", "settings"], `Invalid settings were preserved as ${backup}`);
+			return { ...saved, __meta: { normalizedSettingsBackup: backup } };
+		} catch (err) {
+			throw new Error(`Invalid settings could not be backed up: ${String(err)}`, { cause: err });
 		}
-		return saved;
 	});
 	handleIpc(Channels.settingSet, async (_event, key: unknown, value: unknown) => {
 		if (typeof key !== "string") throw new Error("Invalid setting key");

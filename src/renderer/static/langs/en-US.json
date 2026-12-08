@@ -229,7 +229,8 @@
 		"restart": "Some settings require a restart of the tracker connection to take effect.",
 		"file": {
 			"load_failed": "Could not load settings, the old file has been backed up: {{error}}",
-			"save_failed": "Could not save settings: {{error}}"
+			"save_failed": "Could not save settings: {{error}}",
+			"normalized": "Some settings were invalid and have been reset to defaults, the old file was backed up to: {{backup}}"
 		},
 		"program": {
 			"title": "Program Settings",

@@ -20,6 +20,7 @@
 <div class="flex min-h-screen flex-col justify-between text-center">
 	<div class="absolute top-4 left-4">
 		<Select
+			ariaLabel={$t("settings.program.appearance.language.name")}
 			options={$locales.map((loc) => ({ value: loc, label: loc }))}
 			selected={$locale}
 			onChange={changeLocale}

@@ -10,7 +10,7 @@
 	import Button from "#lib/components/settings/Button.svelte";
 	import Toast from "#lib/components/Toast.svelte";
 	import Tooltip from "#lib/components/settings/Tooltip.svelte";
-	import { ToastManager } from "#lib/util/toast.svelte";
+	import { MAX_VISIBLE_TOASTS, ToastManager } from "#lib/util/toast.svelte";
 	import { currentPath, isOn, trackersLoaded } from "#lib/store/index";
 	import { checkUpdates, appUpdate } from "#lib/updates/index";
 	import { initialized, initTranslations, t } from "#lib/lang/index";
@@ -38,6 +38,11 @@
 	registerBridge(electronBridge);
 
 	let { children } = $props();
+
+	const visibleToasts = $derived(ToastManager.toasts.slice(-MAX_VISIBLE_TOASTS));
+	$effect(() => {
+		ToastManager.setVisible(new Set(visibleToasts.map((toast) => toast.id)));
+	});
 
 	async function restartConnection() {
 		if (!$isOn || $sessionState.status !== "on" || !$restartRequired) return;
@@ -171,7 +176,14 @@
 {/if}
 
 <div class="fixed right-0 bottom-0 z-50 flex flex-col-reverse gap-4 p-4">
-	{#each ToastManager.toasts as toast (toast.id)}
+	{#if ToastManager.toasts.length > MAX_VISIBLE_TOASTS}
+		<div class="flex justify-end">
+			<div class="rounded-lg bg-quaternary px-3 py-1.5 text-sm font-medium text-on-quaternary shadow-md">
+				{$t("toast.overflow_more", { count: ToastManager.toasts.length - MAX_VISIBLE_TOASTS })}
+			</div>
+		</div>
+	{/if}
+	{#each visibleToasts as toast (toast.id)}
 		<div class="flex justify-end">
 			<Toast {toast} />
 		</div>

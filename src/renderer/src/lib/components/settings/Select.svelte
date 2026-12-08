@@ -5,6 +5,7 @@
 
 	type Props = {
 		label?: string;
+		ariaLabel?: string;
 		className?: string;
 		selectClassName?: string;
 		options: { value: string; label: string }[];
@@ -19,6 +20,7 @@
 
 	let {
 		label,
+		ariaLabel,
 		className = "",
 		selectClassName = "",
 		options,
@@ -50,6 +52,7 @@
 		{/if}
 		<select
 			{id}
+			aria-label={label ?? ariaLabel}
 			bind:value={selected}
 			{disabled}
 			onchange={() => onChange?.(selected)}

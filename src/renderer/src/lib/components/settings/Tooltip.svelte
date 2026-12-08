@@ -15,9 +15,11 @@
 
 	let { content, icon, position = "up", width = "250px", children, allowShow = true }: Props = $props();
 
-	const GAP = 8;
+	const GAP = 14;
+	const VIEWPORT_MARGIN = 8;
 	const POSITIONS: TooltipPosition[] = ["up", "down", "left", "right"];
 
+	const tooltipId = $props.id();
 	let showTooltip = $state(false);
 	let focused = $state(false);
 	let hoverable: HTMLElement | undefined = $state();
@@ -29,13 +31,13 @@
 	function fits(pos: TooltipPosition, trigger: DOMRect, tip: DOMRect) {
 		switch (pos) {
 			case "up":
-				return trigger.top - tip.height - GAP > 0;
+				return trigger.top - tip.height - GAP >= VIEWPORT_MARGIN;
 			case "down":
-				return trigger.bottom + tip.height + GAP < window.innerHeight;
+				return trigger.bottom + tip.height + GAP <= window.innerHeight - VIEWPORT_MARGIN;
 			case "left":
-				return trigger.left - tip.width - GAP > 0;
+				return trigger.left - tip.width - GAP >= VIEWPORT_MARGIN;
 			case "right":
-				return trigger.right + tip.width + GAP < window.innerWidth;
+				return trigger.right + tip.width + GAP <= window.innerWidth - VIEWPORT_MARGIN;
 		}
 	}
 
@@ -56,20 +58,20 @@
 
 	function updateTooltipPosition() {
 		if (!hoverable || !tooltipEl) return;
-		const trigger = hoverable.getBoundingClientRect();
+		const target = (hoverable.firstElementChild ?? hoverable).getBoundingClientRect();
 		const tip = tooltipEl.getBoundingClientRect();
 
 		// use the preferred side if it fits, otherwise the first side that does
-		const chosen = fits(position, trigger, tip)
+		const chosen = fits(position, target, tip)
 			? position
-			: (POSITIONS.filter((p) => p !== position).find((p) => fits(p, trigger, tip)) ?? position);
+			: (POSITIONS.filter((p) => p !== position).find((p) => fits(p, target, tip)) ?? position);
 
-		const { top, left } = anchor(chosen, trigger, tip);
+		const { top, left } = anchor(chosen, target, tip);
 
 		// keep the tooltip on screen
 		tooltipStyle = {
-			top: Math.max(8, Math.min(window.innerHeight - tip.height - 8, top)),
-			left: Math.max(8, Math.min(window.innerWidth - tip.width - 8, left)),
+			top: Math.max(VIEWPORT_MARGIN, Math.min(window.innerHeight - tip.height - VIEWPORT_MARGIN, top)),
+			left: Math.max(VIEWPORT_MARGIN, Math.min(window.innerWidth - tip.width - VIEWPORT_MARGIN, left)),
 		};
 		placement = chosen;
 	}
@@ -86,6 +88,7 @@
 	<div
 		class="focus-within-visible:outline focus-within-visible:outline-2 focus-within-visible:outline-secondary relative inline-block"
 		role="group"
+		aria-describedby={showTooltip || focused ? tooltipId : undefined}
 		onmouseenter={() => (showTooltip = true)}
 		onmouseleave={() => (showTooltip = false)}
 		onfocusin={() => (focused = true)}
@@ -109,6 +112,7 @@
 		{#if showTooltip || focused}
 			<div
 				bind:this={tooltipEl}
+				id={tooltipId}
 				class="fixed z-9999"
 				style="top: {tooltipStyle.top}px; left: {tooltipStyle.left}px; width: {width};"
 				role="tooltip"

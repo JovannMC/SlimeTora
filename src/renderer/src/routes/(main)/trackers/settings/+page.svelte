@@ -465,6 +465,7 @@
 					<Tooltip content={$t("home.per_tracker.fps.tooltip")} icon="ri:information-line" width="300px" />
 				</h3>
 				<Select
+					ariaLabel={$t("home.per_tracker.fps.name")}
 					options={[
 						{ value: "50", label: "50 FPS" },
 						{ value: "100", label: "100 FPS" },
@@ -486,6 +487,7 @@
 					/>
 				</h3>
 				<Select
+					ariaLabel={$t("home.per_tracker.sensor_mode.name")}
 					options={[
 						{ value: "2", label: "Mode 2" },
 						{ value: "1", label: "Mode 1" },

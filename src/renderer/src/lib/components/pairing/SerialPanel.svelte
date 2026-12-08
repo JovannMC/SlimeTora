@@ -63,6 +63,7 @@
 						class="mb-4"
 					>
 						<Select
+							ariaLabel={$t("home.pairing.serial.channel", { port })}
 							options={channels[port] === undefined
 								? [{ value: "", label: $t("home.pairing.serial.channel_unknown") }]
 								: CHANNELS.map((num) => ({

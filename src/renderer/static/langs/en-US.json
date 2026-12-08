@@ -153,6 +153,7 @@
 				"no_ports": "No serial ports configured. Please configure the serial ports in the connection settings first.",
 				"serial_port": "Serial port: {{port}}",
 				"channel_num": "Channel {{num}}",
+				"channel": "Channel for {{port}}",
 				"channel_unknown": "Channel unknown",
 				"port_id": "Port ID {{id}}",
 				"body_part": "Body part:",
@@ -443,6 +444,7 @@
 	"toast": {
 		"tracker_connection_lost": "Connection lost to tracker: {{name}}",
 		"tracker_reconnected": "Reconnected to tracker: {{name}}",
+		"overflow_more": "+{{count}} more",
 		"frequent_resets_sensor_mode": "You performed resets in SlimeVR {{count}} times in less than 15 minutes, try using sensor mode {{sensorMode}} or adjusting the \"Sensor auto correction\" setting to see if it helps reduce your drift.",
 		"no_connection_mode": "No connection mode selected, please select a connection mode in settings.",
 		"no_tracker_model": "No tracker model selected, please choose your tracker model in settings.",

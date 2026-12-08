@@ -268,6 +268,17 @@ function onBattery(battery: BatteryInfo) {
 }
 
 const expectedPowerOffs = new Map<string, ReturnType<typeof setTimeout>>();
+
+function pruneExpectedPowerOffs(): void {
+	const connected = new Set(get(connectedTrackers).map((tracker) => tracker.id));
+	for (const [trackerId, timer] of expectedPowerOffs) {
+		if (!connected.has(trackerId)) {
+			clearTimeout(timer);
+			expectedPowerOffs.delete(trackerId);
+		}
+	}
+}
+
 export function expectTrackerPowerOff(deviceIds: string[]): (deviceIdsToClear?: string[]) => void {
 	const trackerIds = get(connectedTrackers)
 		.filter((tracker) => deviceIds.includes(tracker.id.slice(0, tracker.id.lastIndexOf(":"))))
@@ -359,6 +370,7 @@ export function attachNotifications(): () => void {
 			for (const identity of confirmedBleDevices)
 				if (identity.startsWith(`${deviceId}:`)) confirmedBleDevices.delete(identity);
 			connectedTrackers.update((prev) => prev.filter((t) => !t.id.startsWith(`${deviceId}:`)));
+			pruneExpectedPowerOffs();
 		}),
 		listen("tracker:connected", ({ trackerId }) => {
 			if (!disconnectedTrackers.delete(trackerId)) return;
@@ -379,6 +391,7 @@ export function attachNotifications(): () => void {
 				});
 			}
 			connectedTrackers.update((prev) => prev.filter((t) => t.id !== trackerId));
+			pruneExpectedPowerOffs();
 		}),
 		listen("session", ({ status }) => {
 			if (status === "off") {
@@ -447,6 +460,8 @@ export function attachNotifications(): () => void {
 		unsubscribeProgram();
 		unsubscribeTrackerSettings();
 		for (const unlisten of unlisteners) unlisten();
+		for (const timer of expectedPowerOffs.values()) clearTimeout(timer);
+		expectedPowerOffs.clear();
 		for (const timer of Object.values(buttonActionTimeout)) {
 			if (timer) clearTimeout(timer);
 		}

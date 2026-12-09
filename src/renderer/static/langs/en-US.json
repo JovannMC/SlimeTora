@@ -20,10 +20,24 @@
 		"welcome": "SlimeTora is a middleware program that allows you to connect your HaritoraX trackers to the SlimeVR server, bypassing the official software!",
 		"setup": "Please select how you would like to setup SlimeTora. After you have set up the program, you will be guided on how to set up SlimeVR server.",
 		"start": "Guided Setup",
-		"start_tooltip": "Not completed yet",
 		"skip": "Manual Setup (skip)",
+		"guided_setup": "Guided Setup",
+		"back": "Back",
 		"next": "Next",
-		"back": "Back"
+		"done": "Done",
+		"steps": {
+			"appearance": {
+				"title": "Change how SlimeTora looks",
+				"body": "Choose the language and theme you want to use for SlimeTora. You can change these later in the settings."
+			},
+			"models": {
+				"title": "What do you have?",
+				"body": "Pick the model(s) of HaritoraX trackers you have. SlimeTora allows you to use multiple sets of trackers, of different models, all at the same time with no restrictions.",
+				"wireless": "HaritoraX 2 / Wireless",
+				"wired": "HaritoraX 1.1b / 1.1 / 1.0",
+				"unsure": "I'm not sure"
+			}
+		}
 	},
 	"home": {
 		"connected": "Trackers are enabled",
@@ -224,7 +238,6 @@
 			"reset_settings": "Reset settings"
 		}
 	},
-
 	"settings": {
 		"title": "Settings",
 		"restart": "Some settings require a restart of the tracker connection to take effect.",
@@ -405,7 +418,6 @@
 			"unavailable": "N/A"
 		}
 	},
-
 	"about": {
 		"description": "The SlimeTora project is a middleware program that allows you to connect the HaritoraX trackers to the SlimeVR server.",
 		"contributors": {
@@ -428,7 +440,6 @@
 			"none": "No GitHub contributors found (or connection failed), be the first!"
 		}
 	},
-
 	"common": {
 		"ok": "OK",
 		"cancel": "Cancel",

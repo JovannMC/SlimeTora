@@ -9,6 +9,7 @@
 	import Select from "#lib/components/settings/Select.svelte";
 	import Tooltip from "#lib/components/settings/Tooltip.svelte";
 	import { changeLocale, locale, locales, t } from "#lib/lang/index";
+	import { themeOptions } from "#lib/onboarding/themes";
 
 	function statusIcon(status: string): string {
 		if (status === "failed") return "ri:error-warning-line";
@@ -63,16 +64,7 @@
 			</h3>
 			<Select
 				label={$t("settings.program.appearance.theme.name")}
-				options={[
-					{ value: "default", label: "SlimeTora" },
-					{ value: "v1", label: "SlimeTora v1 (legacy)" },
-					{ value: "forest", label: "Forest" },
-					{ value: "trans", label: "Trans Pride" },
-					{ value: "asexual", label: "Asexual Pride" },
-					{ value: "nonbinary", label: "Nonbinary Pride" },
-					{ value: "oled", label: "OLED" },
-					...$customThemes.map(({ id, name }) => ({ value: id, label: name })),
-				]}
+				options={themeOptions($customThemes)}
 				bind:selected={$program.theme}
 				icon="ri:palette-line"
 			/>

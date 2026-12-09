@@ -188,7 +188,11 @@ export const settingsLoaded = (async () => {
 
 export async function completeFirstRun(): Promise<void> {
 	await settingsLoaded;
-	if (!config || !get(firstRun)) return;
+	if (!config) return;
+	if (!get(firstRun)) {
+		scheduleSave(currentSettings());
+		return;
+	}
 
 	try {
 		const initialSettings = currentSettings();

@@ -6,6 +6,8 @@
 	import { getBridge } from "#lib/api/bridge";
 	import { error } from "#lib/log/index";
 
+	let { label }: { label?: string } = $props();
+
 	let appVersion = $state("0.0.0");
 	const currentNavLink = $derived(navLinks.find((link) => link.link === $currentPath));
 
@@ -26,7 +28,9 @@
 			<h1 class="text-xl font-bold">SlimeTora <span class="text-xs text-text-alt">{appVersion}</span></h1>
 		</div>
 		<div class="flex flex-row items-center gap-2 pr-1">
-			{#if currentNavLink}
+			{#if label}
+				<p class="text-xl">{label}</p>
+			{:else if currentNavLink}
 				<Icon icon={currentNavLink.active} width={20} />
 				<p class="text-xl">{$t(currentNavLink.label)}</p>
 			{/if}

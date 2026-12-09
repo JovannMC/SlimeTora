@@ -1,5 +1,5 @@
 import type { TrackerModel } from "#lib/types/tracker";
-import type { ConnectionKind } from "haritorax-interpreter";
+import type { ConnectionKind, DongleSlot } from "haritorax-interpreter";
 
 export interface TrackerDevice {
 	endpointId: string;
@@ -22,7 +22,7 @@ export type SlotStatus = "paired" | "unpaired" | "pairing" | "unpairing" | "dete
 
 // one of the two tracker slots on a GX dongle port
 export interface PortSlot {
-	portId: string;
+	portId: DongleSlot;
 	status: SlotStatus;
 	trackerName: string;
 	bodyPart: string;

@@ -379,7 +379,7 @@ export function attachNotifications(): () => void {
 				message: get(t)("toast.tracker_reconnected", { name: trackerName(trackerId) }),
 			});
 		}),
-		listen("tracker:disconnected", ({ trackerId, reason }) => {
+		listen("tracker:disconnected", ({ trackerId, reason, timeoutMs }) => {
 			info(["backend", "notifications"], `Tracker disconnected: ${trackerId} (${reason})`);
 			const wasConnected = get(connectedTrackers).some((tracker) => tracker.id === trackerId);
 			const expectedPowerOff = consumeExpectedPowerOff(trackerId);
@@ -387,7 +387,13 @@ export function attachNotifications(): () => void {
 				disconnectedTrackers.add(trackerId);
 				ToastManager.add({
 					type: "warning",
-					message: get(t)("toast.tracker_connection_lost", { name: trackerName(trackerId) }),
+					message:
+						reason === "timeout" && timeoutMs !== undefined
+							? get(t)("toast.tracker_connection_lost_timeout", {
+									name: trackerName(trackerId),
+									seconds: timeoutMs / 1000,
+								})
+							: get(t)("toast.tracker_connection_lost", { name: trackerName(trackerId) }),
 				});
 			}
 			connectedTrackers.update((prev) => prev.filter((t) => t.id !== trackerId));

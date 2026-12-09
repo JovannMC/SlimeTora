@@ -32,7 +32,7 @@ import { getSetting } from "../store";
 import { createDiscoveryController } from "./discovery";
 import { createImuForwarding } from "./imu-forwarding";
 import { skippedPowerOffResult, supportsPowerOff } from "./power-off";
-import { createReconnectController, endpointIdentity } from "./reconnect";
+import { createReconnectController } from "./reconnect";
 import { SlimeVRConnection } from "./slimevr/bridge";
 import { UdpBridge } from "./slimevr/udp";
 
@@ -50,6 +50,7 @@ let transition: Promise<void> = Promise.resolve();
 let sessionState: SessionState = { status: "off", requestedEnabled: false, revision: 0 };
 let snapshotRevision = 0;
 let previewEndpoints: EndpointDescriptor[] = [];
+let snapshotPublishQueued = false;
 
 const operations = new Set<Promise<unknown>>();
 const openEndpoints = new Set<string>();
@@ -112,7 +113,7 @@ function connectEndpoint(instance: HaritoraX, endpointId: string): Promise<void>
 	if (openEndpoints.has(endpointId)) return Promise.resolve();
 
 	const endpoint = instance.getEndpoints().find((item) => item.id === endpointId);
-	if (endpoint?.connection === "ble" && isDeviceStreaming(backend?.getDeviceView(endpointIdentity(endpoint))))
+	if (endpoint?.connection === "ble" && endpoint.serial && isDeviceStreaming(backend?.getDeviceView(endpoint.serial)))
 		return Promise.resolve();
 
 	const existing = connecting.get(endpointId);
@@ -347,7 +348,12 @@ function getSnapshot(): BackendSnapshot {
 
 function publishSnapshot(): void {
 	snapshotRevision++;
-	send("snapshot", getSnapshot());
+	if (snapshotPublishQueued) return;
+	snapshotPublishQueued = true;
+	setImmediate(() => {
+		snapshotPublishQueued = false;
+		send("snapshot", getSnapshot());
+	});
 }
 
 function getBackend(): Promise<HaritoraX> {
@@ -774,8 +780,7 @@ export const backendCalls: BackendCalls = {
 
 			const endpointId =
 				bound ??
-				instance.getEndpoints().find((item) => item.connection === "ble" && endpointIdentity(item) === serial)
-					?.id;
+				instance.getEndpoints().find((item) => item.connection === "ble" && item.serial === serial)?.id;
 			if (!endpointId) return;
 
 			await disconnectEndpoint(instance, endpointId, check);

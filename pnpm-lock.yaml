@@ -204,8 +204,8 @@ importers:
         specifier: 22.10.26
         version: 22.10.26
       haritorax-interpreter:
-        specifier: 4.2.2
-        version: 4.2.2(@serialport/bindings-cpp@13.0.1(supports-color@10.2.2))(@serialport/stream@13.0.0(supports-color@10.2.2))(@stoprocent/noble@2.8.0(dbus-next@0.10.2(patch_hash=032a01e45259483a46a5b8474d8fcdc1dadc92d0c408a6956a798bad205415d1))(supports-color@10.2.2))(dbus-next@0.10.2(patch_hash=032a01e45259483a46a5b8474d8fcdc1dadc92d0c408a6956a798bad205415d1))
+        specifier: 4.2.4
+        version: 4.2.4(@serialport/bindings-cpp@13.0.1(supports-color@10.2.2))(@serialport/stream@13.0.0(supports-color@10.2.2))(@stoprocent/noble@2.8.0(dbus-next@0.10.2(patch_hash=032a01e45259483a46a5b8474d8fcdc1dadc92d0c408a6956a798bad205415d1))(supports-color@10.2.2))(dbus-next@0.10.2(patch_hash=032a01e45259483a46a5b8474d8fcdc1dadc92d0c408a6956a798bad205415d1))
       overlayscrollbars:
         specifier: ^2.17.0
         version: 2.17.0
@@ -1818,8 +1818,8 @@ packages:
   graceful-fs@4.2.12:
     resolution: {integrity: sha512-iuyGF2E4oafQfPsRrG2wtY2ILupMhvtdrhzrxB+0VcjsPpSPttpfYdjnGFGsTi5MaJFjI1jOKHPQ6UTbTj9TAw==}
 
-  haritorax-interpreter@4.2.2:
-    resolution: {integrity: sha512-HNrNeDsqmWDem3TW58YeeYS0NeuRD0cp4A2jZ4SgKmxeitCMwNZnSCry72eNL3qJdvYeFbibFNwpzsMTiU5kfg==}
+  haritorax-interpreter@4.2.4:
+    resolution: {integrity: sha512-zCCZHr09y5Dsw2p8JhTshQAAaCdgdnuIIZsYiy+oJ4LJBHRgMsgzkpISgfp7Fo/c+xklWGlDiafxS6cS8bBl6Q==}
     engines: {node: '>=24.0.0'}
     hasBin: true
     peerDependencies:
@@ -4600,7 +4600,7 @@ snapshots:
 
   graceful-fs@4.2.12: {}
 
-  haritorax-interpreter@4.2.2(@serialport/bindings-cpp@13.0.1(supports-color@10.2.2))(@serialport/stream@13.0.0(supports-color@10.2.2))(@stoprocent/noble@2.8.0(dbus-next@0.10.2(patch_hash=032a01e45259483a46a5b8474d8fcdc1dadc92d0c408a6956a798bad205415d1))(supports-color@10.2.2))(dbus-next@0.10.2(patch_hash=032a01e45259483a46a5b8474d8fcdc1dadc92d0c408a6956a798bad205415d1)):
+  haritorax-interpreter@4.2.4(@serialport/bindings-cpp@13.0.1(supports-color@10.2.2))(@serialport/stream@13.0.0(supports-color@10.2.2))(@stoprocent/noble@2.8.0(dbus-next@0.10.2(patch_hash=032a01e45259483a46a5b8474d8fcdc1dadc92d0c408a6956a798bad205415d1))(supports-color@10.2.2))(dbus-next@0.10.2(patch_hash=032a01e45259483a46a5b8474d8fcdc1dadc92d0c408a6956a798bad205415d1)):
     dependencies:
       base64-js: 1.5.1
     optionalDependencies:

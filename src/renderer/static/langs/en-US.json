@@ -443,6 +443,7 @@
 	},
 	"toast": {
 		"tracker_connection_lost": "Connection lost to tracker: {{name}}",
+		"tracker_connection_lost_timeout": "Connection lost to tracker: {{name}} (no data for {{seconds}} s)",
 		"tracker_reconnected": "Reconnected to tracker: {{name}}",
 		"overflow_more": "+{{count}} more",
 		"frequent_resets_sensor_mode": "You performed resets in SlimeVR {{count}} times in less than 15 minutes, try using sensor mode {{sensorMode}} or adjusting the \"Sensor auto correction\" setting to see if it helps reduce your drift.",

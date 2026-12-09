@@ -2,6 +2,7 @@ import type {
 	BodyPart,
 	ConnectionKind,
 	DeviceSnapshot,
+	DongleSlot,
 	EndpointDescriptor,
 	Events,
 	SettingsApplyResult,
@@ -132,8 +133,8 @@ export interface BackendCalls {
 	powerOff(deviceId: string | string[]): Promise<PowerOffResult[]>;
 	switchCommunication(deviceId: string, mode: "ble" | "serial"): Promise<void>;
 	setChannel(endpointId: string, channel: number): Promise<void>;
-	pair(endpointId: string, slot: string): Promise<void>;
-	unpair(endpointId: string, slot: string): Promise<void>;
+	pair(endpointId: string, slot: DongleSlot): Promise<void>;
+	unpair(endpointId: string, slot: DongleSlot): Promise<void>;
 	sendUserAction(deviceId: string, action: UserActionName): void;
 }
 

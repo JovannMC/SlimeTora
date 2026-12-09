@@ -24,9 +24,9 @@ interface ReconnectOptions {
 	maxDelayMs?: number;
 }
 
-export function endpointIdentity(endpoint: EndpointDescriptor): string {
-	if (endpoint.connection === "serial") return endpoint.id;
-	return endpoint.displayName.slice(endpoint.displayName.indexOf("-") + 1).trim();
+function matchesTarget(endpoint: EndpointDescriptor, target: ReconnectTarget): boolean {
+	if (endpoint.connection !== target.connection) return false;
+	return target.connection === "serial" ? endpoint.id === target.identity : endpoint.serial === target.identity;
 }
 
 function key(target: ReconnectTarget): string {
@@ -104,10 +104,7 @@ export function createReconnectController(options: ReconnectOptions) {
 	function findEndpoint(state: TargetState, endpoints: EndpointDescriptor[]): EndpointDescriptor | undefined {
 		return (
 			endpoints.find((item) => item.connection === state.target.connection && item.id === state.endpointId) ??
-			endpoints.find(
-				(item) =>
-					item.connection === state.target.connection && endpointIdentity(item) === state.target.identity,
-			)
+			endpoints.find((item) => matchesTarget(item, state.target))
 		);
 	}
 
@@ -186,7 +183,9 @@ export function createReconnectController(options: ReconnectOptions) {
 	}
 
 	function bind(endpoint: EndpointDescriptor) {
-		const state = targets.get(key({ connection: endpoint.connection, identity: endpointIdentity(endpoint) }));
+		const identity = endpoint.connection === "serial" ? endpoint.id : endpoint.serial;
+		if (!identity) return;
+		const state = targets.get(key({ connection: endpoint.connection, identity }));
 		if (state) {
 			state.endpointId = endpoint.id;
 			if (options.isConnected(endpoint.id)) state.connectedThisSession = true;

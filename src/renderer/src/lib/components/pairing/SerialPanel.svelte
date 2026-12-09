@@ -4,6 +4,7 @@
 	import Button from "#lib/components/settings/Button.svelte";
 	import Select from "#lib/components/settings/Select.svelte";
 	import type { PortSlot, SlotStatus } from "./types";
+	import type { DongleSlot } from "haritorax-interpreter";
 
 	let {
 		ports,
@@ -19,7 +20,7 @@
 		channels: Record<string, number>;
 		connectedEndpoints: string[];
 		enabled: boolean;
-		onManageSlot: (port: string, portId: string, action: "pair" | "unpair") => void;
+		onManageSlot: (port: string, portId: DongleSlot, action: "pair" | "unpair") => void;
 		onChannel: (port: string, channel: number) => void;
 	} = $props();
 

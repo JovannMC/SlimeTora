@@ -27,7 +27,7 @@ process.on("SIGINT", () => shutdown(0));
 process.on("SIGTERM", () => shutdown(0));
 
 function startElectron() {
-	const child = spawn(electronBinary, ["."], {
+	const child = spawn(electronBinary, [".", "--trace-warnings"], {
 		stdio: "inherit",
 		env: {
 			...process.env,

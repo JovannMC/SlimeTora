@@ -7,6 +7,8 @@
 	import { getBlePairingDevices } from "#lib/backend/ble-pairing";
 	import BluetoothPanel from "#lib/components/pairing/BluetoothPanel.svelte";
 	import SerialPanel from "#lib/components/pairing/SerialPanel.svelte";
+	import { DONGLE_SLOTS } from "haritorax-interpreter";
+	import type { DongleSlot } from "haritorax-interpreter";
 	import type { PortSlot } from "#lib/components/pairing/types";
 	import { isOn, knownTrackers } from "#lib/store/index";
 	import { connection } from "#lib/store/settings";
@@ -26,7 +28,7 @@
 		Object.fromEntries(
 			availablePorts.map((port) => [
 				port,
-				["0", "1"].map((portId): PortSlot => {
+				DONGLE_SLOTS.map((portId): PortSlot => {
 					const device = $backendSnapshot.devices.find(
 						(item) => item.endpointId === port && item.slot === portId,
 					);
@@ -204,7 +206,7 @@
 		info(["trackers", "pairing"], "Disconnected all devices");
 	}
 
-	async function manageSlot(port: string, portId: string, action: "pair" | "unpair") {
+	async function manageSlot(port: string, portId: DongleSlot, action: "pair" | "unpair") {
 		if (!$isOn) return;
 		const key = `${port}:${portId}`;
 

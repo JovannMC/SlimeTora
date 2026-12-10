@@ -4,6 +4,8 @@
 	import type { Snippet } from "svelte";
 	import Button from "#lib/components/settings/Button.svelte";
 	import { t } from "#lib/lang/index";
+	import { OverlayScrollbars } from "overlayscrollbars";
+	import { scrollbarOptions } from "#lib/util/scrollbars";
 	import clsx from "clsx";
 
 	type Props = {
@@ -33,10 +35,18 @@
 		onNext,
 		children,
 	}: Props = $props();
+
+	let scroller = $state<HTMLDivElement>();
+
+	$effect(() => {
+		if (!scroller) return;
+		const scrollbars = OverlayScrollbars(scroller, scrollbarOptions);
+		return () => scrollbars?.destroy();
+	});
 </script>
 
 <div class="flex h-full flex-col">
-	<div class="min-h-0 flex-1 overflow-y-auto">
+	<div class="min-h-0 flex-1 overflow-y-auto" bind:this={scroller}>
 		<div
 			class={clsx("mx-auto flex w-full flex-col items-center gap-6 px-6 pt-16 pb-12 text-center", {
 				"max-w-5xl": wide,

@@ -1,12 +1,13 @@
 <script lang="ts">
-	import { goto } from "$app/navigation";
 	import Slide from "#lib/components/onboarding/Slide.svelte";
 	import Checkbox from "#lib/components/settings/Checkbox.svelte";
 	import Select from "#lib/components/settings/Select.svelte";
-	import { t } from "#lib/lang/index";
+	import { changeLocale, locale, locales, t } from "#lib/lang/index";
 	import { nextStepPath, onboardingContext } from "#lib/onboarding/steps";
-	import { program } from "#lib/store/settings";
+	import { themeOptions } from "#lib/onboarding/themes.ts";
+	import { customThemes, program } from "#lib/store/settings";
 
+	const themes = $derived(themeOptions($customThemes));
 	const next = $derived(nextStepPath("/onboarding/setup/program", $onboardingContext));
 </script>
 
@@ -17,6 +18,22 @@
 	{next}
 >
 	<div class="flex flex-col gap-6">
+		<div class="grid gap-4 grid-cols-1 md:grid-cols-2">
+			<Select
+				label={$t("settings.program.appearance.language.name")}
+				options={$locales.map((loc) => ({ value: loc, label: loc }))}
+				selected={$locale}
+				onChange={changeLocale}
+				icon="ri:translate"
+			/>
+			<Select
+				label={$t("settings.program.appearance.theme.name")}
+				options={themes}
+				bind:selected={$program.theme}
+				icon="ri:palette-line"
+			/>
+		</div>
+
 		<div class="flex flex-col gap-3">
 			<p class="font-heading text-lg">{$t("settings.program.behavior.name")}</p>
 			<Checkbox label={$t("settings.program.behavior.start_connection.name")} bind:checked={$program.autoStart} />

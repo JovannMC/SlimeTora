@@ -7,7 +7,7 @@
 		selected?: boolean;
 		className?: string;
 		disabled?: boolean;
-		variant: "quaternary" | "tertiary";
+		variant?: "quaternary" | "tertiary";
 	};
 
 	let {

@@ -185,7 +185,7 @@
 			<!-- imu data -->
 			<p>
 				<b>{$t("home.card.imu")}</b>
-				<span>R ({rotation.join(", ")}) - A ({acceleration.join(", ")})</span>
+				<span id="imu">R ({rotation.join(", ")}) - A ({acceleration.join(", ")})</span>
 			</p>
 
 			<!-- battery data -->

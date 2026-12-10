@@ -96,7 +96,6 @@
 	title={$t("onboarding.steps.verify.title")}
 	body={["onboarding.steps.verify.body"]}
 	{back}
-	nextDisabled={!hasTrackers}
 	{next}
 	wide
 >

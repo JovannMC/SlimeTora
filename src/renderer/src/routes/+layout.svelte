@@ -32,6 +32,7 @@
 		settingsFileErrors,
 	} from "#lib/store/settings";
 	import { loadPlatform } from "#lib/store/platform";
+	import { scrollbarOptions } from "#lib/util/scrollbars";
 	import { sessionState } from "#lib/backend/state";
 	import { startInterpreting, stopInterpreting } from "#lib/backend/index";
 
@@ -139,12 +140,7 @@
 			if ($program.autoStart && $isOn === false) isOn.set(true);
 		});
 
-		const scrollbars = OverlayScrollbars(document.body, {
-			update: {
-				ignoreMutation: ({ target, type }) => type === "characterData" && target.parentElement?.id === "imu",
-			},
-			scrollbars: { autoHide: "leave", autoHideDelay: 100, visibility: "auto", theme: "os-theme-dark" },
-		});
+		const scrollbars = OverlayScrollbars(document.body, scrollbarOptions);
 
 		return () => {
 			stopTheme();

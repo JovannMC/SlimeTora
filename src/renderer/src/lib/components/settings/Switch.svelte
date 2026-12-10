@@ -7,9 +7,17 @@
 		selected?: boolean;
 		className?: string;
 		disabled?: boolean;
+		variant: "quaternary" | "tertiary";
 	};
 
-	let { label, title, selected = $bindable(false), className = "", disabled = false }: Props = $props();
+	let {
+		label,
+		title,
+		selected = $bindable(false),
+		className = "",
+		disabled = false,
+		variant = "quaternary",
+	}: Props = $props();
 	const id = $props.id();
 </script>
 
@@ -20,7 +28,13 @@
 			class={clsx(
 				"relative h-5 w-10 shrink-0 cursor-pointer rounded-full transition-colors duration-200",
 				disabled && "disabled",
-				selected ? "bg-primary" : "bg-quaternary",
+				variant === "quaternary"
+					? selected
+						? "bg-primary"
+						: "bg-quaternary"
+					: selected
+						? "bg-primary"
+						: "bg-tertiary",
 			)}
 		>
 			<span

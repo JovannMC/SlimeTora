@@ -17,7 +17,14 @@
 	import Tooltip from "../settings/Tooltip.svelte";
 	import { onMount, untrack } from "svelte";
 
-	let { id, type, onCardMount }: { id: string; type: string; onCardMount?: () => () => void } = $props();
+	type Props = {
+		id: string;
+		type: string;
+		variant?: "home" | "onboarding";
+		onCardMount?: () => () => void;
+	};
+
+	let { id, type, variant = "home", onCardMount }: Props = $props();
 
 	onMount(() => onCardMount?.());
 
@@ -123,7 +130,7 @@
 						<Icon icon="ri:signal-wifi-fill" width={14} class="text-text-alt" />
 						<span class="text-text-alt">{rssi === undefined ? "N/A" : `${rssi} dBm`}</span>
 					</span>
-					{#if $sessionState.slimevrTransport === "solarxr" && slimevrDiagnostic?.tps !== undefined}
+					{#if variant === "home" && $sessionState.slimevrTransport === "solarxr" && slimevrDiagnostic?.tps !== undefined}
 						<span class="flex items-center gap-1">
 							<Icon icon="ri:speed-up-fill" width={14} class="text-text-alt" />
 							<span class="text-text-alt" aria-label="SlimeVR TPS">{slimevrDiagnostic.tps} TPS</span>
@@ -133,31 +140,33 @@
 			</span>
 			<Icon icon={isOpen ? "ri:arrow-up-s-line" : "ri:arrow-down-s-line"} width={24} class="text-text-alt" />
 		</button>
-		<div class="flex shrink-0 items-center gap-1">
-			<button
-				type="button"
-				class="rounded-md p-1 hover:bg-secondary/20 active:bg-secondary/10 disabled:opacity-50"
-				disabled={poweringOff}
-				aria-label={$t("home.card.power_off", { name: displayName })}
-				title={tracker?.tracker_type === TrackerModel.Wired
-					? $t("home.card.error.power_off_not_supported", { name: displayName })
-					: undefined}
-				onclick={powerOffTracker}
-			>
-				<Icon icon="ri:shut-down-line" width={18} class="text-text-alt" />
-			</button>
-			<button
-				type="button"
-				class="rounded-md p-1 hover:bg-secondary/20 active:bg-secondary/10"
-				aria-label={$t("home.card.settings", { name: displayName })}
-				onclick={() => {
-					info(["trackers", "card"], `Settings clicked for: ${displayName}`);
-					goto(`/trackers/settings?trackerId=${id}`);
-				}}
-			>
-				<Icon icon="ri:settings-3-line" width={18} class="text-text-alt" />
-			</button>
-		</div>
+		{#if variant === "home"}
+			<div class="flex shrink-0 items-center gap-1">
+				<button
+					type="button"
+					class="rounded-md p-1 hover:bg-secondary/20 active:bg-secondary/10 disabled:opacity-50"
+					disabled={poweringOff}
+					aria-label={$t("home.card.power_off", { name: displayName })}
+					title={tracker?.tracker_type === TrackerModel.Wired
+						? $t("home.card.error.power_off_not_supported", { name: displayName })
+						: undefined}
+					onclick={powerOffTracker}
+				>
+					<Icon icon="ri:shut-down-line" width={18} class="text-text-alt" />
+				</button>
+				<button
+					type="button"
+					class="rounded-md p-1 hover:bg-secondary/20 active:bg-secondary/10"
+					aria-label={$t("home.card.settings", { name: displayName })}
+					onclick={() => {
+						info(["trackers", "card"], `Settings clicked for: ${displayName}`);
+						goto(`/trackers/settings?trackerId=${id}`);
+					}}
+				>
+					<Icon icon="ri:settings-3-line" width={18} class="text-text-alt" />
+				</button>
+			</div>
+		{/if}
 	</div>
 
 	{#if isOpen}
@@ -194,7 +203,7 @@
 			</p>
 
 			<!-- slimevr diagnostic info -->
-			{#if $sessionState.slimevrTransport === "solarxr"}
+			{#if variant === "home" && $sessionState.slimevrTransport === "solarxr"}
 				<p aria-label="SlimeVR diagnostics">
 					<b>{$t("home.card.slimevr.title")}</b>
 					{$t(`home.card.slimevr.status.${slimevrStatus}`)} - {slimevrAssignment} - {slimevrDiagnostic?.tps ??

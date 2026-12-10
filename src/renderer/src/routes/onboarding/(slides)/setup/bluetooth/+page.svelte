@@ -107,7 +107,7 @@
 	wide
 >
 	{#if $isOn === true}
-		<p class="mb-4 rounded-md bg-quaternary p-3 text-sm text-text-alt text-center">
+		<p class="mb-4 rounded-md bg-quaternary p-3 text-center text-sm text-text-alt">
 			{$t("onboarding.steps.bluetooth.session_running")}
 		</p>
 	{/if}

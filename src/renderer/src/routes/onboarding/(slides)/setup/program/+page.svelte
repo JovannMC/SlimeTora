@@ -18,7 +18,7 @@
 	{next}
 >
 	<div class="flex flex-col gap-6">
-		<div class="grid gap-4 grid-cols-1 md:grid-cols-2">
+		<div class="grid grid-cols-1 gap-4 md:grid-cols-2">
 			<Select
 				label={$t("settings.program.appearance.language.name")}
 				options={$locales.map((loc) => ({ value: loc, label: loc }))}

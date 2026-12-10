@@ -8,8 +8,18 @@
 	import { TrackerModel } from "#lib/types/tracker";
 
 	const choices = [
-		{ value: TrackerModel.Wireless, label: "onboarding.steps.models.wireless", description: "onboarding.steps.models.wireless_description", icon: "ri:signal-tower-line" },
-		{ value: TrackerModel.Wired, label: "onboarding.steps.models.wired", description: "onboarding.steps.models.wired_description", icon: "ri:usb-line" },
+		{
+			value: TrackerModel.Wireless,
+			label: "onboarding.steps.models.wireless",
+			description: "onboarding.steps.models.wireless_description",
+			icon: "ri:signal-tower-line",
+		},
+		{
+			value: TrackerModel.Wired,
+			label: "onboarding.steps.models.wired",
+			description: "onboarding.steps.models.wired_description",
+			icon: "ri:usb-line",
+		},
 	] satisfies { value: TrackerModel; label: string; description: string; icon: string }[];
 
 	const ordering = choices.map((choice) => choice.value);

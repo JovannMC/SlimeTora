@@ -92,13 +92,7 @@
 	});
 </script>
 
-<Slide
-	title={$t("onboarding.steps.verify.title")}
-	body={["onboarding.steps.verify.body"]}
-	{back}
-	{next}
-	wide
->
+<Slide title={$t("onboarding.steps.verify.title")} body={["onboarding.steps.verify.body"]} {back} {next} wide>
 	<div class="flex flex-col gap-6">
 		<div class="flex flex-row justify-between gap-4 rounded-lg bg-quaternary p-4">
 			<TrackingStatus

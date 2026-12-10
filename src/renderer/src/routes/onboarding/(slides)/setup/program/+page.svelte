@@ -1,0 +1,45 @@
+<script lang="ts">
+	import { goto } from "$app/navigation";
+	import Slide from "#lib/components/onboarding/Slide.svelte";
+	import Checkbox from "#lib/components/settings/Checkbox.svelte";
+	import Select from "#lib/components/settings/Select.svelte";
+	import { t } from "#lib/lang/index";
+	import { nextStepPath, onboardingContext } from "#lib/onboarding/steps";
+	import { program } from "#lib/store/settings";
+
+	const next = $derived(nextStepPath("/onboarding/setup/program", $onboardingContext));
+</script>
+
+<Slide
+	title={$t("onboarding.steps.program.title")}
+	body={["onboarding.steps.program.body"]}
+	back="/onboarding/setup/tracker"
+	{next}
+>
+	<div class="flex flex-col gap-6">
+		<div class="flex flex-col gap-3">
+			<p class="font-heading text-lg">{$t("settings.program.behavior.name")}</p>
+			<Checkbox label={$t("settings.program.behavior.start_connection.name")} bind:checked={$program.autoStart} />
+			<Checkbox label={$t("settings.program.behavior.turn_off_trackers.name")} bind:checked={$program.autoOff} />
+		</div>
+
+		<div class="flex flex-col gap-3">
+			<p class="font-heading text-lg">{$t("settings.program.update_settings.name")}</p>
+			<Checkbox label={$t("settings.program.update_settings.app")} bind:checked={$program.checkUpdatesApp} />
+			<Checkbox
+				label={$t("settings.program.update_settings.language")}
+				bind:checked={$program.checkUpdatesLanguage}
+			/>
+			<Select
+				label={$t("settings.program.update_settings.channel.name")}
+				options={[
+					{ value: "stable", label: $t("settings.program.update_settings.channel.stable") },
+					{ value: "beta", label: $t("settings.program.update_settings.channel.beta") },
+				]}
+				bind:selected={$program.updateChannel}
+				tooltip={$t("settings.program.update_settings.channel.tooltip")}
+				tooltipPosition="left"
+			/>
+		</div>
+	</div>
+</Slide>

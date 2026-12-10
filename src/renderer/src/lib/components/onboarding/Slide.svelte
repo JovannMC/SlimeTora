@@ -4,6 +4,7 @@
 	import type { Snippet } from "svelte";
 	import Button from "#lib/components/settings/Button.svelte";
 	import { t } from "#lib/lang/index";
+	import clsx from "clsx";
 
 	type Props = {
 		title: string;
@@ -11,6 +12,7 @@
 		warning?: string;
 		wide?: boolean;
 		back?: string;
+		next?: string;
 		finish?: boolean;
 		nextLabel?: string;
 		nextDisabled?: boolean;
@@ -24,6 +26,7 @@
 		warning,
 		wide = false,
 		back,
+		next,
 		finish = false,
 		nextLabel,
 		nextDisabled = false,
@@ -35,9 +38,10 @@
 <div class="flex h-full flex-col">
 	<div class="min-h-0 flex-1 overflow-y-auto">
 		<div
-			class="mx-auto flex w-full flex-col items-center gap-6 px-6 pt-16 pb-12 text-center {wide
-				? 'max-w-5xl'
-				: 'max-w-184'}"
+			class={clsx("mx-auto flex w-full flex-col items-center gap-6 px-6 pt-16 pb-12 text-center", {
+				"max-w-5xl": wide,
+				"max-w-184": !wide,
+			})}
 		>
 			<h1 class="text-4xl sm:text-[40px]">{title}</h1>
 			{#each body as paragraph}
@@ -61,8 +65,8 @@
 	</div>
 
 	<div class="h-24 shrink-0 border-t border-quaternary bg-panel px-8 py-6">
-		<div class="mx-auto flex max-w-184 justify-center items-center gap-4">
-			<div class="min-w-0 max-w-50 flex-1">
+		<div class="mx-auto flex max-w-184 items-center justify-center gap-4">
+			<div class="max-w-50 min-w-0 flex-1">
 				<Button
 					type="onboarding"
 					label={$t("onboarding.back")}
@@ -70,13 +74,16 @@
 					onClick={() => void goto(back ?? "/onboarding")}
 				/>
 			</div>
-			<div class="min-w-0 max-w-50 flex-1">
+			<div class="max-w-50 min-w-0 flex-1">
 				<Button
 					type="onboarding"
 					label={$t(finish ? "onboarding.done" : (nextLabel ?? "onboarding.next"))}
 					background={finish ? "secondary" : "primary"}
 					disabled={nextDisabled}
-					onClick={() => void onNext?.()}
+					onClick={() => {
+						if (onNext) void onNext();
+						else if (next) void goto(next);
+					}}
 				/>
 			</div>
 		</div>

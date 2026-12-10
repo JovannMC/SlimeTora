@@ -4,6 +4,7 @@
 	import Button from "#lib/components/settings/Button.svelte";
 	import Switch from "#lib/components/settings/Switch.svelte";
 	import Card from "#lib/components/trackers/Card.svelte";
+	import TrackingStatus from "#lib/components/trackers/TrackingStatus.svelte";
 	import { t } from "#lib/lang/index";
 	import { isOn, connectedTrackers, trackerOpenStates } from "#lib/store/index";
 	import { sessionState } from "#lib/backend/state";
@@ -133,35 +134,16 @@
 </script>
 
 <div class="flex flex-col gap-6 p-6">
-	<div class="relative isolate -mx-6 -mt-6 flex items-center gap-8 px-10 py-10">
-		<div class="status-bg" class:off={$sessionState.status !== "on"}></div>
-		<button
-			class="power-button hoverable"
-			class:connected={$sessionState.status === "on"}
-			class:busy={$sessionState.status === "starting" || $sessionState.status === "stopping"}
-			class:errored={$sessionState.status === "error"}
-			aria-label={statusLabel}
-			onclick={toggleTracking}
-		>
-			{#if stoppingErroredSession}
-				<Icon class="text-white" icon="ri:restart-line" width={40} />
-			{:else}
-				<Icon class="text-white" icon="ri:shut-down-line" width={40} />
-			{/if}
-		</button>
-
-		<div class="flex flex-col gap-1">
-			<p class="font-heading text-2xl">
-				{statusLabel}
-			</p>
-			<p class="font-heading text-lg text-text-alt">
-				{$t("home.count", { value: $connectedTrackers.length })}
-			</p>
-			{#if $sessionState.error}
-				<p class="text-sm text-red-300" role="alert">{$sessionState.error}</p>
-			{/if}
-		</div>
-	</div>
+	<TrackingStatus
+		className="-mx-6 -mt-6 gap-8 px-10 py-10"
+		status={$sessionState.status}
+		{statusLabel}
+		countLabel={$t("home.count", { value: $connectedTrackers.length })}
+		busy={$sessionState.status === "starting" || $sessionState.status === "stopping"}
+		restart={stoppingErroredSession}
+		errorMessage={$sessionState.error}
+		onToggle={toggleTracking}
+	/>
 
 	<div class="w-full rounded-lg bg-panel p-6 shadow">
 		<h2 class="mb-4 text-lg font-semibold">{$t("home.settings.title")}</h2>
@@ -220,52 +202,3 @@
 		{/if}
 	{/if}
 </div>
-
-<style>
-	@reference "../../app.css";
-
-	.status-bg {
-		@apply absolute inset-0 -z-10;
-		background: var(--status-glow);
-		opacity: 0.5;
-		mask-image: linear-gradient(to bottom, black 40%, transparent 100%);
-		transition: filter 0.3s;
-	}
-
-	.status-bg.off {
-		filter: brightness(0.4);
-	}
-
-	.power-button {
-		@apply relative flex h-24 w-24 shrink-0 items-center justify-center rounded-full shadow-lg hover:bg-secondary/24 active:bg-secondary/12;
-		background: var(--slimetora-gradient-alt);
-	}
-
-	.power-button.connected {
-		background: var(--slimetora-gradient);
-		z-index: 0;
-	}
-
-	.power-button.connected::before {
-		background: rgba(0, 0, 0, 0.2);
-	}
-
-	.power-button.busy {
-		opacity: 0.7;
-	}
-
-	.power-button.errored {
-		box-shadow: 0 0 0 2px rgba(240, 93, 56, 0.7);
-		cursor: pointer;
-	}
-
-	.power-button::before {
-		@apply absolute inset-0 z-[-1] rounded-full p-1;
-		content: "";
-		background: var(--slimetora-gradient);
-		mask:
-			linear-gradient(#fff 0 0) content-box,
-			linear-gradient(#fff 0 0);
-		mask-composite: exclude;
-	}
-</style>

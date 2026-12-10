@@ -18,7 +18,7 @@
 	"onboarding": {
 		"title": "Welcome to SlimeTora!",
 		"welcome": "SlimeTora is a middleware program that allows you to connect your HaritoraX trackers to the SlimeVR server, bypassing the official software!",
-		"setup": "Please select how you would like to setup SlimeTora. After you have set up the program, you will be guided on how to set up SlimeVR server.",
+		"setup": "Select how you would like to set up SlimeTora. After you have finished setting up the program, you will be guided on how to set up SlimeVR server.",
 		"start": "Guided Setup",
 		"skip": "Manual Setup (skip)",
 		"guided_setup": "Guided Setup",
@@ -32,10 +32,66 @@
 			},
 			"models": {
 				"title": "What do you have?",
-				"body": "Pick the model(s) of HaritoraX trackers you have. SlimeTora allows you to use multiple sets of trackers, of different models, all at the same time with no restrictions.",
-				"wireless": "HaritoraX 2 / Wireless",
-				"wired": "HaritoraX 1.1b / 1.1 / 1.0",
-				"unsure": "I'm not sure"
+				"body": "Pick the model(s) of HaritoraX trackers you have. SlimeTora allows you to use multiple sets of trackers, of different models, all at the same time with no restrictions (e.g. HaritoraX 1.1b + additional HaritoraX 2 trackers).",
+				"wireless": "Wireless Trackers",
+				"wireless_description": "HaritoraX 2 Pro, HaritoraX 2, or HaritoraX Wireless trackers",
+				"wired": "Wired Trackers",
+				"wired_description": "HaritoraX 1.1b, HaritoraX 1.1, or HaritoraX 1.0 trackers",
+				"none_selected": "Pick at least one model to continue, or use Manual Setup if you want to set this up later."
+			},
+			"connect": {
+				"title": "How do you want to connect them?",
+				"body": "Choose the connection method(s) you want to use to connect your trackers. SlimeTora allows you to use multiple connection methods at the same time (e.g. connecting multiple sets of trackers, splitting a set between different methods).",
+				"serial": "Serial / dongle",
+				"serial_description": "GX6 or GX2 dongles, or wired trackers with Bluetooth LE turned off.",
+				"bluetooth": "Bluetooth (LE)",
+				"bluetooth_description": "All trackers, including wired trackers with Bluetooth LE turned on.",
+				"checking": "Checking availability…",
+				"none_selected": "Pick at least one connection method to continue."
+			},
+			"ports": {
+				"title": "Select your serial ports",
+				"body": "Pick the serial port each dongle or wired tracker is using. SlimeTora will automatically highlight and identify what each port is being used for.",
+				"none_selected": "Select at least one port to continue. If nothing shows up, check the USB cable and try Refresh.",
+				"empty": "No serial ports detected",
+				"empty_hint": "Plug in your GX6 or GX2 dongle(s) then press \"Refresh\". If you are using wired trackers (and their Bluetooth LE setting is turned off), make sure they are paired to your computer and powered on.",
+				"wired": "Wired"
+			},
+			"bluetooth": {
+				"title": "Pair your Bluetooth trackers",
+				"body": "Power on the Bluetooth trackers you want to use, scan, and pair them. You can also pair them later in the settings.",
+				"searching": "Searching for HaritoraX trackers…",
+				"empty": "No trackers found yet",
+				"session_running": "A connection is already running. Stop the connection to search and pair new Bluetooth trackers.",
+				"unavailable": "Bluetooth is not available on this device right now. Check that Bluetooth is turned on and SlimeTora has permission to use it, then try again.",
+				"scan_failed": "Could not scan for Bluetooth trackers: {{error}}",
+				"saved_devices": "Saved devices",
+				"discovered_devices": "Discovered devices",
+				"saved": "Saved"
+			},
+			"verify": {
+				"title": "Connect your trackers",
+				"body": "Start a connection below to connect and verify your trackers are working in SlimeTora.",
+				"trackers": "Connected trackers",
+				"empty": "No trackers detected yet",
+				"failed": "Tracking could not start.",
+				"failed_hint": "Check your tracker and connection settings, then try again.",
+				"troubleshooting": "Make sure the trackers are powered on, the dongle is plugged in, and Bluetooth is enabled."
+			},
+			"tracker": {
+				"title": "Tracker settings",
+				"body": "Configure the settings you would like to use for your trackers. These are used for all trackers, including future ones, but you can override them for each tracker later."
+			},
+			"program": {
+				"title": "Program settings",
+				"body": "Configure the settings for SlimeTora, including updates, behaviour, and appearance (again)."
+			},
+			"slimevr": {
+				"title": "Time to go sliming!",
+				"body": "SlimeTora is now set up and ready to use, enjoy using your HaritoraX trackers with SlimeVR! You can also check out the SlimeTora wiki below for more & updated information.",
+				"body_later": "The SlimeVR Server part of the onboarding is not ready yet - coming soon (hopefully)!",
+				"ready_title": "Setup complete",
+				"docs": "Open the SlimeTora wiki"
 			}
 		}
 	},

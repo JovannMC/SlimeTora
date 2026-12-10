@@ -8,7 +8,7 @@
 		label: string;
 		description?: string;
 		icon?: string;
-		status?: { label: string; available: boolean };
+		status?: { label: string; available: boolean; checking?: boolean };
 		disabled?: boolean;
 	};
 
@@ -70,7 +70,11 @@
 					<span
 						class={clsx(
 							"text-xs font-medium",
-							choice.status.available ? "text-green-400" : "text-yellow-400",
+							choice.status.checking
+								? "text-text-alt"
+								: choice.status.available
+									? "text-green-400"
+									: "text-yellow-400",
 						)}
 					>
 						{$t(choice.status.label)}

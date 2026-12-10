@@ -21,6 +21,7 @@
 	import { DEFAULT_SOLARXR_ENDPOINT, DEFAULT_UDP_ENDPOINT } from "$shared/slimevr-settings";
 	import type { Capabilities } from "$shared/ipc/channels";
 	import clsx from "clsx";
+	import { identifiedPortLabel, portLabel, shouldShowPort, type PortIdentity } from "#lib/util/ports";
 
 	const MODELS = [
 		{ model: TrackerModel.Wireless, label: "HaritoraX Wireless / 2" },
@@ -33,44 +34,15 @@
 	] as const;
 
 	let detectedPorts: string[] = $state([]);
-	let identifiedPorts: Record<string, { kind: "dongle"; model: string } | { kind: "wired" }> = $state({});
+	let identifiedPorts: Record<string, PortIdentity> = $state({});
 	let capabilities: Capabilities | undefined = $state();
-	let availablePorts = $derived(detectedPorts.filter(shouldShowPort));
+	let availablePorts = $derived(
+		detectedPorts.filter((port) => shouldShowPort(port, $platform, $advanced.showAllSerialPorts)),
+	);
 
-	function shouldShowPort(port: string): boolean {
-		if ($advanced.showAllSerialPorts) return true;
-		if ($platform === "linux") return /\/dev\/(ttyUSB|ttyACM|rfcomm)\d+/.test(port);
-		if ($platform === "darwin") return /^\/dev\/tty\.usbmodem/i.test(port);
-		return true;
-	}
-
-	function portLabel(port: string): string {
-		if ($platform === "linux") {
-			const linuxPort = port.match(/^\/dev\/tty(USB|ACM)(\d+)$/i);
-			if (linuxPort) return `${linuxPort[1]?.toUpperCase()}${linuxPort[2]}`;
-
-			const rfcommPort = port.match(/^\/dev\/rfcomm(\d+)$/i);
-			if (rfcommPort) return `rfcomm${rfcommPort[1]}`;
-		}
-
-		if ($platform === "darwin") {
-			const macPort = port.match(/^\/dev\/tty\.usbmodem(.+)$/i);
-			if (macPort) return `${macPort[1]}`;
-		}
-
-		return port;
-	}
-
-	function identifiedPortLabel(port: string): string {
-		const identified = identifiedPorts[port];
-		if (!identified) return "";
-		if (identified.kind === "dongle") return identified.model;
-		const device = $backendSnapshot.devices.find(
-			(item) => item.endpointId === port && "wiredModel" in item && typeof item.wiredModel === "string",
-		);
-		return device && "wiredModel" in device && typeof device.wiredModel === "string"
-			? `HaritoraX ${device.wiredModel}`
-			: $t("settings.connection.serial_ports.wired");
+	function wiredModelOf(port: string): string | undefined {
+		const device = $backendSnapshot.devices.find((item) => item.endpointId === port);
+		return device?.wiredModel;
 	}
 
 	async function refreshPorts() {
@@ -257,14 +229,18 @@
 							)}
 						>
 							<Switch
-								label={portLabel(port)}
+								label={portLabel(port, $platform)}
 								title={port}
 								className="min-w-0 flex-1"
 								bind:selected={() => $connection.ports.includes(port), (on) => setPort(port, on)}
 							/>
 							{#if identifiedPorts[port]}
 								<span class="shrink-0 rounded bg-primary/70 px-2 py-1 text-xs font-medium text-white">
-									{identifiedPortLabel(port)}
+									{identifiedPortLabel(
+										identifiedPorts[port],
+										wiredModelOf(port),
+										$t("settings.connection.serial_ports.wired"),
+									)}
 								</span>
 							{/if}
 						</div>

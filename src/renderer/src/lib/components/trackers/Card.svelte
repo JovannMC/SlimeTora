@@ -20,21 +20,43 @@
 	type Props = {
 		id: string;
 		type: string;
+		bodyPart?: string; // mainly for fake cards
 		variant?: "home" | "onboarding";
 		onCardMount?: () => () => void;
 	};
 
-	let { id, type, variant = "home", onCardMount }: Props = $props();
+	const NON_WIRED_IMAGES: Record<string, string> = {
+		leftAnkle: "/trackers/non-wired-leg-l-main.png",
+		leftKnee: "/trackers/non-wired-leg-l-sub.png",
+		rightAnkle: "/trackers/non-wired-leg-r-main.png",
+		rightKnee: "/trackers/non-wired-leg-r-sub.png",
+	};
+
+	function resolveTrackerImage(model: TrackerModel, bodyPart?: string): string {
+		const isWired = model === TrackerModel.Wired;
+		const isX2 = model === TrackerModel.X2;
+		if (isWired) return bodyPart === "chest" ? "/trackers/wired-main.png" : "/trackers/wired-sub.png";
+		if (isX2) return NON_WIRED_IMAGES[bodyPart ?? ""] ?? "/trackers/non-wired.png";
+
+		// is wireless / fallback
+		return "/trackers/non-wired.png";
+	}
+
+	let { id, type, bodyPart, variant = "home", onCardMount }: Props = $props();
 
 	onMount(() => onCardMount?.());
 
 	const motion = trackerMotion(untrack(() => id));
 
 	const tracker = $derived($connectedTrackers.find((t) => t.id === id));
-	const displayName = $derived(tracker?.bodyPart || id);
+	const model = $derived(tracker?.tracker_type ?? (type as TrackerModel));
+	const assignedBodyPart = $derived(tracker?.bodyPart ?? bodyPart);
+	const displayName = $derived(assignedBodyPart || id);
 	const connectionIcon = $derived(tracker?.connection_mode === ConnectionMode.BLE ? "mdi:bluetooth" : "mdi:usb");
 	const isOpen = $derived($trackerOpenStates[id] ?? false);
 	const decimals = $derived($program.preciseData ? 2 : 0);
+
+	const trackerImage = $derived(resolveTrackerImage(model, assignedBodyPart));
 
 	const rotation = $derived($motion.rotation.map((v) => Number(v.toFixed(decimals))));
 	const acceleration = $derived($motion.acceleration.map((v) => Number(v.toFixed(decimals))));
@@ -69,7 +91,7 @@
 	async function powerOffTracker() {
 		if (poweringOff) return;
 		const deviceId = id.slice(0, id.lastIndexOf(":"));
-		if (tracker?.tracker_type === TrackerModel.Wired) {
+		if (model === TrackerModel.Wired) {
 			ToastManager.add({
 				type: "info",
 				message: $t("home.card.error.power_off_not_supported", { name: displayName }),
@@ -147,7 +169,7 @@
 					class="rounded-md p-1 hover:bg-secondary/20 active:bg-secondary/10 disabled:opacity-50"
 					disabled={poweringOff}
 					aria-label={$t("home.card.power_off", { name: displayName })}
-					title={tracker?.tracker_type === TrackerModel.Wired
+					title={model === TrackerModel.Wired
 						? $t("home.card.error.power_off_not_supported", { name: displayName })
 						: undefined}
 					onclick={powerOffTracker}
@@ -236,7 +258,7 @@
 
 			{#if visualization}
 				{#await import("./TrackerVisualization.svelte")}
-					<img src="/tracker.png" alt="Tracker" class="mx-auto mt-2" style="width: 150px;" />
+					<img src={trackerImage} alt="Tracker" class="mx-auto mt-2 max-h-30 max-w-30 object-contain" />
 				{:then { default: TrackerVisualization }}
 					<TrackerVisualization
 						rotation={$motion.quaternion}
@@ -245,7 +267,7 @@
 					/>
 				{/await}
 			{:else}
-				<img src="/tracker.png" alt="Tracker" class="mx-auto mt-2" style="width: 150px;" />
+				<img src={trackerImage} alt="Tracker" class="mx-auto mt-2 max-h-30 max-w-30 object-contain" />
 			{/if}
 		</div>
 	{/if}

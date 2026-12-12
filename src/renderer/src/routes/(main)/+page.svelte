@@ -1,5 +1,4 @@
 <script lang="ts">
-	import Icon from "@iconify/svelte";
 	import { goto } from "$app/navigation";
 	import Button from "#lib/components/settings/Button.svelte";
 	import Switch from "#lib/components/settings/Switch.svelte";

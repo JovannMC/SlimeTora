@@ -26,20 +26,20 @@
 	};
 
 	const NON_WIRED_IMAGES: Record<string, string> = {
-		leftAnkle: "/trackers/non-wired-leg-l-main.png",
-		leftKnee: "/trackers/non-wired-leg-l-sub.png",
-		rightAnkle: "/trackers/non-wired-leg-r-main.png",
-		rightKnee: "/trackers/non-wired-leg-r-sub.png",
+		leftAnkle: "/trackers/non-wired-leg-l-main.avif",
+		leftKnee: "/trackers/non-wired-leg-l-sub.avif",
+		rightAnkle: "/trackers/non-wired-leg-r-main.avif",
+		rightKnee: "/trackers/non-wired-leg-r-sub.avif",
 	};
 
 	function resolveTrackerImage(model: TrackerModel, bodyPart?: string): string {
 		const isWired = model === TrackerModel.Wired;
 		const isX2 = model === TrackerModel.X2;
-		if (isWired) return bodyPart === "chest" ? "/trackers/wired-main.png" : "/trackers/wired-sub.png";
-		if (isX2) return NON_WIRED_IMAGES[bodyPart ?? ""] ?? "/trackers/non-wired.png";
+		if (isWired) return bodyPart === "chest" ? "/trackers/wired-main.avif" : "/trackers/wired-sub.avif";
+		if (isX2) return NON_WIRED_IMAGES[bodyPart ?? ""] ?? "/trackers/non-wired.avif";
 
 		// is wireless / fallback
-		return "/trackers/non-wired.png";
+		return "/trackers/non-wired.avif";
 	}
 
 	let { id, type, bodyPart, variant = "home", onCardMount }: Props = $props();
@@ -258,7 +258,7 @@
 
 			{#if visualization}
 				{#await import("./TrackerVisualization.svelte")}
-					<img src={trackerImage} alt="Tracker" class="mx-auto mt-2 max-h-30 max-w-30 object-contain" />
+					<img src={trackerImage} alt="Tracker" class="mx-auto mt-2 max-h-30 max-w-36 object-contain" />
 				{:then { default: TrackerVisualization }}
 					<TrackerVisualization
 						rotation={$motion.quaternion}
@@ -267,7 +267,7 @@
 					/>
 				{/await}
 			{:else}
-				<img src={trackerImage} alt="Tracker" class="mx-auto mt-2 max-h-30 max-w-30 object-contain" />
+				<img src={trackerImage} alt="Tracker" class="mx-auto mt-2 max-h-30 max-w-36 object-contain" />
 			{/if}
 		</div>
 	{/if}

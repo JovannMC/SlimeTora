@@ -24,7 +24,7 @@
 <div class="fixed z-10 h-16 w-full bg-panel drop-shadow-xl">
 	<div class="flex h-full items-center justify-between px-3">
 		<div class="flex flex-row items-center gap-2">
-			<img src="/logo.png" alt="Logo" class="w-10 rounded-md" />
+			<img src="/logo.avif" alt="Logo" class="w-10 rounded-md" />
 			<h1 class="text-xl font-bold">SlimeTora <span class="text-xs text-text-alt">{appVersion}</span></h1>
 		</div>
 		<div class="flex flex-row items-center gap-2 pr-1">

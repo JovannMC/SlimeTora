@@ -35,14 +35,14 @@
 
 	const contributors = [
 		{
-			pfp: "/pfp/jovannmc.png",
+			pfp: "/pfp/jovannmc.avif",
 			name: "JovannMC (Maya)",
 			byline: "about.contributors.byline.jovannmc",
 			links: MAYA_LINKS,
 		},
-		{ pfp: "/pfp/realmy.jpg", name: "Realmy", byline: "about.contributors.byline.realmy", links: REALMY_LINKS },
+		{ pfp: "/pfp/realmy.avif", name: "Realmy", byline: "about.contributors.byline.realmy", links: REALMY_LINKS },
 		{
-			pfp: "/pfp/bracketproto.png",
+			pfp: "/pfp/bracketproto.avif",
 			name: "BracketProto",
 			byline: "about.contributors.byline.bracketproto",
 			links: BRACKETPROTO_LINKS,
@@ -51,19 +51,19 @@
 
 	const contributorsEasterEgg = [
 		{
-			pfp: "/pfp/easter-egg/joe-van.png",
+			pfp: "/pfp/easter-egg/joe-van.avif",
 			name: "Joe-van",
 			byline: "about.contributors.easter_egg.joe-van",
 			links: MAYA_LINKS,
 		},
 		{
-			pfp: "/pfp/realmy.jpg",
+			pfp: "/pfp/realmy.avif",
 			name: "Grrealmy",
 			byline: "about.contributors.easter_egg.grrealmy",
 			links: REALMY_LINKS,
 		},
 		{
-			pfp: "/pfp/bracketproto.png",
+			pfp: "/pfp/bracketproto.avif",
 			name: "BracketProto",
 			byline: "about.contributors.easter_egg.bracketproto",
 			links: BRACKETPROTO_LINKS,
@@ -101,7 +101,7 @@
 	<div class="flex flex-col items-center p-4">
 		<div class="flex w-full flex-col items-center gap-4 rounded-xl bg-panel p-4 shadow">
 			<div class="flex items-center gap-3">
-				<img src="/logo.png" alt="SlimeTora Logo" class="h-14 w-14 rounded-lg drop-shadow-lg" />
+				<img src="/logo.avif" alt="SlimeTora Logo" class="h-14 w-14 rounded-lg drop-shadow-lg" />
 				<span class="font-heading text-3xl font-bold text-text">
 					SlimeTora <span class="text-xs text-text-alt">{appVersion}</span>
 				</span>

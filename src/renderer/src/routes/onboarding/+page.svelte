@@ -32,7 +32,7 @@
 	<div class="flex flex-1 flex-col items-center justify-center gap-6">
 		<div class="flex items-center justify-center">
 			<div class="logo-bg"></div>
-			<img src="/logo.png" alt="SlimeTora Logo" class="h-32 w-32 rounded-[20px] drop-shadow-lg" />
+			<img src="/logo.avif" alt="SlimeTora Logo" class="h-32 w-32 rounded-[20px] drop-shadow-lg" />
 		</div>
 		<div class="flex flex-col gap-3">
 			<h1 class="text-[40px]">{$t("onboarding.title")}</h1>

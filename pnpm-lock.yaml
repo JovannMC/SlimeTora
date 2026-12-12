@@ -167,6 +167,7 @@ overrides:
   dbus-next>xml2js: ^0.5.0
 
 patchedDependencies:
+  '@slimevr/tracker-emulation@0.2.8': 9da90cd19a97d8d5aeda270ee0a5d2b7f41a85c368f322f265ac55fc38bcedd6
   dbus-next@0.10.2: 032a01e45259483a46a5b8474d8fcdc1dadc92d0c408a6956a798bad205415d1
 
 importers:
@@ -190,7 +191,7 @@ importers:
         version: 0.6.8
       '@slimevr/tracker-emulation':
         specifier: ^0.2.8
-        version: 0.2.8
+        version: 0.2.8(patch_hash=9da90cd19a97d8d5aeda270ee0a5d2b7f41a85c368f322f265ac55fc38bcedd6)
       '@stoprocent/noble':
         specifier: ^2.8.0
         version: 2.8.0(dbus-next@0.10.2(patch_hash=032a01e45259483a46a5b8474d8fcdc1dadc92d0c408a6956a798bad205415d1))(supports-color@11.0.0)
@@ -209,9 +210,6 @@ importers:
       overlayscrollbars:
         specifier: ^2.17.1
         version: 2.17.1
-      quaternion:
-        specifier: ^2.2.0
-        version: 2.2.0
       rand-seed:
         specifier: ^3.1.0
         version: 3.1.0
@@ -2488,9 +2486,6 @@ packages:
     resolution: {integrity: sha512-+Owyggi9IxT1ePKGafcI87ubSmxol6smwJ+RAHDQlx9+9cPwFWDiKFFCPuWhr9ignlGpZ9vDQLw67N4dcTVFEA==}
     engines: {node: '>=20'}
 
-  quaternion@2.2.0:
-    resolution: {integrity: sha512-dVX+rdN3RZU/XPPyfayxuyZdWjLlbp2ZRHWAhKFXgfZ91mM/YUTUassEzWJV8VNynq2kCaaHoa4Kkckj2AA4sQ==}
-
   quick-lru@5.1.1:
     resolution: {integrity: sha512-WuyALRjWPDGtt/wzJiadO5AXY+8hZ80hVpe6MyivgraREW751X3SbhRvG3eLKOYN+8VEvqLcf3wdnt44Z4S4SA==}
     engines: {node: '>=10'}
@@ -3478,7 +3473,7 @@ snapshots:
     dependencies:
       '@slimevr/common': 0.1.3
 
-  '@slimevr/tracker-emulation@0.2.8':
+  '@slimevr/tracker-emulation@0.2.8(patch_hash=9da90cd19a97d8d5aeda270ee0a5d2b7f41a85c368f322f265ac55fc38bcedd6)':
     dependencies:
       '@slimevr/common': 0.1.3
       '@slimevr/firmware-protocol': 0.6.8
@@ -5127,8 +5122,6 @@ snapshots:
   qified@0.10.1:
     dependencies:
       hookified: 2.2.0
-
-  quaternion@2.2.0: {}
 
   quick-lru@5.1.1: {}
 

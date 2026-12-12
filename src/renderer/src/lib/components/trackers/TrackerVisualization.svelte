@@ -71,7 +71,6 @@
 		const height = 200;
 		camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 1000);
 		camera.position.z = 5;
-		camera.position.y = 2;
 		camera.lookAt(0, 0, 0);
 
 		renderer = new THREE.WebGLRenderer({ alpha: true, antialias: false });

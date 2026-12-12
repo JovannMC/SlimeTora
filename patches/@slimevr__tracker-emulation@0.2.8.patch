@@ -1,0 +1,42 @@
+diff --git a/dist/cjs/EmulatedTracker.js b/dist/cjs/EmulatedTracker.js
+index 3298067a180a43691cc67ba790a7434704873335..21eb21556db4915c752c05b0e1c54a018dd53885 100644
+--- a/dist/cjs/EmulatedTracker.js
++++ b/dist/cjs/EmulatedTracker.js
+@@ -14,7 +14,8 @@ class TimeoutError extends Error {
+     }
+ }
+ exports.TimeoutError = TimeoutError;
+-const SUPPORTED_FIRMWARE_PROTOCOL_VERSION = 13;
++// patch to protocol 23, to skip the firmware accel offsets that are applied by SlimeVR for versions <23
++const SUPPORTED_FIRMWARE_PROTOCOL_VERSION = 23;
+ class EmulatedTracker extends events_1.default {
+     constructor(mac, firmware, featureFlags, boardType = firmware_protocol_1.BoardType.UNKNOWN, mcuType = firmware_protocol_1.MCUType.UNKNOWN, serverDiscoveryIP = '255.255.255.255', serverDiscoveryPort = 6969, serverTimeout = 5000, autoSearchForServer = true) {
+         super();
+diff --git a/dist/esm/EmulatedTracker.js b/dist/esm/EmulatedTracker.js
+index 0f093f1e3c7bb844a9d01b0f6d2a986c948ab1c2..4312ef5c54574b7e6d7b8f4e7bc8fe1e9ef07307 100644
+--- a/dist/esm/EmulatedTracker.js
++++ b/dist/esm/EmulatedTracker.js
+@@ -7,7 +7,8 @@ export class TimeoutError extends Error {
+         super(`Timed out waiting for ${desired}, waited ${timeout}ms`);
+     }
+ }
+-const SUPPORTED_FIRMWARE_PROTOCOL_VERSION = 13;
++// patch to protocol 23, to skip the firmware accel offsets that are applied by SlimeVR for versions <23
++const SUPPORTED_FIRMWARE_PROTOCOL_VERSION = 23;
+ export class EmulatedTracker extends EventEmitter {
+     constructor(mac, firmware, featureFlags, boardType = BoardType.UNKNOWN, mcuType = MCUType.UNKNOWN, serverDiscoveryIP = '255.255.255.255', serverDiscoveryPort = 6969, serverTimeout = 5000, autoSearchForServer = true) {
+         super();
+diff --git a/src/EmulatedTracker.ts b/src/EmulatedTracker.ts
+index 1514d864d3a3f668e13cc6b44ad066e15cc6cad4..b88127ee3b90d1e9eacf6174b4a255b3d4fb3d6a 100644
+--- a/src/EmulatedTracker.ts
++++ b/src/EmulatedTracker.ts
+@@ -72,7 +72,8 @@ interface EmulatedTrackerEvents {
+   'outgoing-packet': (packet: Packet) => void;
+ }
+ 
+-const SUPPORTED_FIRMWARE_PROTOCOL_VERSION = 13;
++// patch to protocol 23, to skip the firmware accel offsets that are applied by SlimeVR for versions <23
++const SUPPORTED_FIRMWARE_PROTOCOL_VERSION = 23;
+ 
+ export class EmulatedTracker extends (EventEmitter as {
+   new (): StrictEventEmitter<EventEmitter, EmulatedTrackerEvents>;

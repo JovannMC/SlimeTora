@@ -21,11 +21,13 @@ import type {
 	DeviceSnapshot,
 	TrackerSnapshot,
 } from "haritorax-interpreter";
-import { Quaternion as BetterQuaternion } from "quaternion";
 import { get } from "svelte/store";
+import { Euler, Quaternion as ThreeQuaternion } from "three";
 import { classifyBackendError } from "./error-reporting";
 import { MAG_FROM_LIBRARY, MODE_FROM_LIBRARY, MODEL_FROM_LIBRARY } from "./mapping";
 import { backendSnapshot, sessionState } from "./state";
+
+const SERVER_AXES = new ThreeQuaternion(-Math.SQRT1_2, 0, 0, Math.SQRT1_2);
 
 function updateTracker(trackerId: string, change: (tracker: Tracker) => Tracker) {
 	connectedTrackers.update((prev) => {
@@ -409,12 +411,17 @@ export function attachNotifications(): () => void {
 			}
 		}),
 		listen("imu", ({ trackerId, rotation, acceleration }) => {
-			const euler = new BetterQuaternion(rotation.w, rotation.x, rotation.y, rotation.z)
-				.normalize()
-				.toEuler("XYZ");
+			// YZX, pre-rotated to match SlimeVR
+			// only for the preview to match and doesn't affect what is sent to server
+			const euler = new Euler().setFromQuaternion(
+				new ThreeQuaternion(rotation.x, rotation.y, rotation.z, rotation.w)
+					.normalize()
+					.premultiply(SERVER_AXES),
+				"YZX",
+			);
 
 			setTrackerMotion(trackerId, {
-				rotation: euler.map((value) => value * (180 / Math.PI)),
+				rotation: [euler.x, euler.y, euler.z].map((value) => value * (180 / Math.PI)),
 				quaternion: rotation,
 				acceleration: [acceleration.x, acceleration.y, acceleration.z],
 			});

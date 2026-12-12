@@ -19,4 +19,5 @@ overrides:
     "dbus-next>xml2js": "^0.5.0"
 
 patchedDependencies:
+    "@slimevr/tracker-emulation@0.2.8": patches/@slimevr__tracker-emulation@0.2.8.patch
     dbus-next@0.10.2: patches/dbus-next@0.10.2.patch

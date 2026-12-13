@@ -867,7 +867,35 @@ export const backendCalls: BackendCalls = {
 					if (device && !supportsPowerOff(device.model)) return skippedPowerOffResult(deviceId);
 
 					try {
-						await instance.powerOff(deviceId);
+						if (device?.connection === "ble") reconnect.suppressBle(deviceId);
+
+						try {
+							await instance.powerOff(deviceId);
+							if (device?.connection === "ble") {
+								const endpoint = instance
+									.getEndpoints()
+									.find((item) => item.connection === "ble" && item.serial === deviceId);
+								if (endpoint && openEndpoints.has(endpoint.id)) {
+									await instance.disconnect(endpoint.id).catch((disconnectErr) => {
+										warn(
+											["backend", "power-off"],
+											`Could not disconnect ${endpoint.id} after power off: ${String(disconnectErr)}`,
+										);
+									});
+									openEndpoints.delete(endpoint.id);
+								}
+							}
+						} catch (err) {
+							if (device?.connection === "ble") {
+								const endpoint = instance
+									.getEndpoints()
+									.find((item) => item.connection === "ble" && item.serial === deviceId);
+								if (endpoint) reconnect.resume(endpoint);
+								else reconnect.refresh();
+							}
+							throw err;
+						}
+
 						return { deviceId, success: true };
 					} catch (err) {
 						return { deviceId, success: false, error: String(err) };

@@ -55,7 +55,7 @@
 			{disabled}
 			oninput={onInput}
 			class={clsx(
-				"w-full rounded-md bg-quaternary px-3 py-2 transition-shadow focus:outline-none",
+				"w-full rounded-md bg-quaternary px-3 py-2 transition-shadow focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-panel",
 				disabled && "disabled",
 			)}
 		/>

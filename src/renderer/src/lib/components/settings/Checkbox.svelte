@@ -23,10 +23,21 @@
 </script>
 
 <label class="relative flex cursor-pointer items-center gap-3">
-	<input type="checkbox" class="peer sr-only" bind:checked {disabled} />
+	<input
+		type="checkbox"
+		class="peer sr-only"
+		bind:checked
+		{disabled}
+		onkeydown={(event) => {
+			if (event.key === "Enter" && !disabled) {
+				event.preventDefault();
+				checked = !checked;
+			}
+		}}
+	/>
 	<div
 		class={clsx(
-			"flex h-5 w-5 items-center justify-center rounded border-4 border-panel bg-panel transition peer-checked:bg-primary",
+			"flex h-5 w-5 items-center justify-center rounded border-4 border-panel bg-panel transition peer-checked:bg-primary peer-focus-visible:ring-2 peer-focus-visible:ring-primary peer-focus-visible:ring-offset-panel",
 			disabled && "disabled",
 		)}
 	>

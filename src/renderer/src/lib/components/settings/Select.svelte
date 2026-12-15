@@ -57,7 +57,7 @@
 			{disabled}
 			onchange={() => onChange?.(selected)}
 			class={clsx(
-				"w-full appearance-none rounded-md bg-quaternary px-3 py-2 pr-8 transition-shadow focus:outline-none",
+				"w-full appearance-none rounded-md bg-quaternary px-3 py-2 pr-8 transition-shadow focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-panel",
 				disabled && "disabled",
 				selectClassName,
 			)}

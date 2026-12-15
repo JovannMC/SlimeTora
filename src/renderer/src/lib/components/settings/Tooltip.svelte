@@ -86,7 +86,7 @@
 	{@render children()}
 {:else}
 	<div
-		class="focus-within-visible:outline focus-within-visible:outline-2 focus-within-visible:outline-secondary relative inline-block"
+		class="relative inline-block"
 		role="group"
 		aria-describedby={showTooltip || focused ? tooltipId : undefined}
 		onmouseenter={() => (showTooltip = true)}
@@ -101,7 +101,7 @@
 			<button
 				type="button"
 				aria-label={typeof content === "string" ? content : "More information"}
-				class="cursor-help rounded-sm text-text-alt hover:text-text focus-visible:outline focus-visible:outline-secondary"
+				class="cursor-help rounded-full text-text-alt hover:text-text focus-visible:ring-2! focus-visible:ring-secondary focus-visible:outline-none"
 			>
 				<Icon {icon} width={20} />
 			</button>

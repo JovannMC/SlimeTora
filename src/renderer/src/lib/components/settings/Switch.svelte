@@ -22,11 +22,23 @@
 </script>
 
 <div class={clsx("relative flex min-w-0 items-center gap-3", className)}>
-	<input {id} type="checkbox" class="sr-only" bind:checked={selected} {disabled} />
-	<label for={id} class="flex min-w-0 flex-1 cursor-pointer items-center gap-3 select-none">
+	<label class="flex min-w-0 flex-1 cursor-pointer items-center gap-3 select-none">
+		<input
+			{id}
+			type="checkbox"
+			class="peer sr-only"
+			bind:checked={selected}
+			{disabled}
+			onkeydown={(event) => {
+				if (event.key === "Enter" && !disabled) {
+					event.preventDefault();
+					selected = !selected;
+				}
+			}}
+		/>
 		<span
 			class={clsx(
-				"relative h-5 w-10 shrink-0 cursor-pointer rounded-full transition-colors duration-200",
+				"relative h-5 w-10 shrink-0 cursor-pointer rounded-full transition-colors duration-200 peer-focus-visible:ring-2 peer-focus-visible:ring-secondary peer-focus-visible:ring-offset-panel",
 				disabled && "disabled",
 				variant === "quaternary"
 					? selected

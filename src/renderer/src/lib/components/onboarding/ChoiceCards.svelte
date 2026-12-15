@@ -47,6 +47,7 @@
 			aria-checked={active}
 			aria-label={$t(choice.label)}
 			disabled={choice.disabled}
+			style:--focus-outline={active ? "var(--secondary)" : undefined}
 			onclick={() => onChange(choice.value)}
 			class={clsx(
 				"hoverable flex items-center gap-3 rounded-lg border-2 bg-panel p-4 text-left",

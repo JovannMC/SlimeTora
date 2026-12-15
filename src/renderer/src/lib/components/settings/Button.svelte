@@ -42,7 +42,7 @@
 <button
 	aria-label={ariaLabel ?? (!label && icon ? icon : undefined)}
 	class={clsx(
-		"flex w-full items-center gap-2 transition-colors focus-visible:outline focus-visible:outline-offset-2 focus-visible:outline-secondary",
+		"flex w-full items-center gap-2 transition-colors hover:cursor-pointer focus-visible:outline focus-visible:outline-offset-2 focus-visible:outline-secondary",
 		rounded ? "rounded-full p-3" : "rounded-md px-4 py-2",
 		backgrounds[background],
 		{ button: type === "onboarding" },
@@ -50,6 +50,7 @@
 		className,
 	)}
 	{disabled}
+	style:--focus-outline={background === "primary" ? "var(--secondary)" : undefined}
 	onclick={onClick}
 >
 	{#if icon && iconPosition === "left"}

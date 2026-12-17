@@ -75,7 +75,7 @@
 				"trackers": "Connected trackers",
 				"empty": "No trackers detected yet",
 				"failed": "Tracking could not start.",
-				"failed_hint": "Check your tracker and connection settings, then try again.",
+				"failed_hint": "Check your tracker and connection settings then try again. You may need to review logs for more information.",
 				"troubleshooting": "Make sure the trackers are powered on, the dongle is plugged in, and Bluetooth is enabled."
 			},
 			"tracker": {
@@ -153,11 +153,14 @@
 			},
 			"finish": {
 				"title": "Time to go sliming!",
-				"body": "That's it, enjoy using your HaritoraX trackers with SlimeVR!",
+				"body": "That's it, enjoy using your HaritoraX trackers with SlimeVR! You can always return to the onboarding later in settings.",
 				"body_2": "Every time you get on VR with your trackers, SlimeTora, and SlimeVR Server open, you should perform a full reset and then a mounting reset before calibrating in-game.",
 				"body_3": "To get the most out of SlimeVR and SlimeTora, make sure to refer to the SlimeTora wiki for more information. It will guide you through everything in SlimeTora, link resources to get the most out of SlimeVR, and provide troubleshooting tips for common issues.",
+				"body_4": "You can also join the SlimeTora Discord or the SlimeVR Discord to ask questions and get help from the community.",
 				"ready_title": "Setup complete",
-				"docs": "Open the SlimeTora wiki"
+				"docs": "Open the SlimeTora wiki",
+				"discord_slimetora": "Join the SlimeTora Discord",
+				"discord_slimevr": "Join the SlimeVR Discord"
 			}
 		}
 	},

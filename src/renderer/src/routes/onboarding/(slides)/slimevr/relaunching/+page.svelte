@@ -16,8 +16,15 @@
 		</Hint>
 
 		<div class="grid grid-cols-1 gap-4 md:grid-cols-2">
-			<Image src="/trackers/non-wired.avif" alt={$t("onboarding.steps.slimevr.relaunching.images.1")} border={false} />
-			<Image src="/onboarding/slimevr_relaunching.png" alt={$t("onboarding.steps.slimevr.relaunching.images.2")} />
+			<Image
+				src="/trackers/non-wired.avif"
+				alt={$t("onboarding.steps.slimevr.relaunching.images.1")}
+				border={false}
+			/>
+			<Image
+				src="/onboarding/slimevr_relaunching.png"
+				alt={$t("onboarding.steps.slimevr.relaunching.images.2")}
+			/>
 		</div>
 	</div>
 </Slide>

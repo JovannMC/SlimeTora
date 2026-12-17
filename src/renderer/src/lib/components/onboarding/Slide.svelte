@@ -5,7 +5,7 @@
 	import type { Snippet } from "svelte";
 	import Button from "#lib/components/settings/Button.svelte";
 	import { t } from "#lib/lang/index";
-import { sanitize } from "#lib/util/sanitize";
+	import { sanitize } from "#lib/util/sanitize";
 	import { OverlayScrollbars } from "overlayscrollbars";
 	import { scrollbarOptions } from "#lib/util/scrollbars";
 	import clsx from "clsx";

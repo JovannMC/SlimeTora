@@ -5,7 +5,7 @@
 	"scripts": {
 		"dev": "vite --port 5174 --strictPort",
 		"build": "vite build",
-		"typecheck": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --threshold error"
+		"typecheck": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --diagnostic-sources js,svelte"
 	},
 	"imports": {
 		"#lib": "./src/lib/index.js",

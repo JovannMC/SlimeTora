@@ -16,7 +16,7 @@
 
 		<div class="grid grid-cols-1 gap-4 md:grid-cols-2">
 			<Image src="/trackers/non-wired.avif" alt={$t("onboarding.steps.slimevr.reset.images.1")} border={false} />
-			<Image src="/onboarding/slimevr_reset.png" alt={$t("onboarding.steps.slimevr.reset.images.2")} />
+			<Image src="/onboarding/slimevr_reset.avif" alt={$t("onboarding.steps.slimevr.reset.images.2")} />
 		</div>
 	</div>
 </Slide>

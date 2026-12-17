@@ -13,11 +13,11 @@
 
 		<div class="grid grid-cols-1 gap-4 md:grid-cols-2">
 			<Image
-				src="/onboarding/slimevr_height_usage.png"
+				src="/onboarding/slimevr_height_usage.avif"
 				alt={$t("onboarding.steps.slimevr.height_usage.images.1")}
 			/>
 			<Image
-				src="/onboarding/slimevr_height_usage_2.png"
+				src="/onboarding/slimevr_height_usage_2.avif"
 				alt={$t("onboarding.steps.slimevr.height_usage.images.2")}
 			/>
 		</div>

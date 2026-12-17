@@ -12,10 +12,10 @@
 		</Hint>
 
 		<div class="grid grid-cols-1 gap-4 md:grid-cols-2">
-			<Image src="/onboarding/slimevr_mounting.png" alt={$t("onboarding.steps.slimevr.mounting.images.1")} />
-			<Image src="/onboarding/slimevr_mounting_2.png" alt={$t("onboarding.steps.slimevr.mounting.images.2")} />
-			<Image src="/onboarding/slimevr_mounting_3.png" alt={$t("onboarding.steps.slimevr.mounting.images.3")} />
-			<Image src="/onboarding/slimevr_mounting_4.png" alt={$t("onboarding.steps.slimevr.mounting.images.4")} />
+			<Image src="/onboarding/slimevr_mounting.avif" alt={$t("onboarding.steps.slimevr.mounting.images.1")} />
+			<Image src="/onboarding/slimevr_mounting_2.avif" alt={$t("onboarding.steps.slimevr.mounting.images.2")} />
+			<Image src="/onboarding/slimevr_mounting_3.avif" alt={$t("onboarding.steps.slimevr.mounting.images.3")} />
+			<Image src="/onboarding/slimevr_mounting_4.avif" alt={$t("onboarding.steps.slimevr.mounting.images.4")} />
 		</div>
 	</div>
 </Slide>

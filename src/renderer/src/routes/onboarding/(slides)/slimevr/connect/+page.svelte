@@ -156,8 +156,8 @@
 		</Hint>
 
 		<div class="grid grid-cols-1 gap-4 md:grid-cols-2">
-			<Image src="/onboarding/slimevr_connect.png" alt={$t("onboarding.steps.slimevr.connect.images.1")} />
-			<Image src="/onboarding/slimevr_connect_2.png" alt={$t("onboarding.steps.slimevr.connect.images.2")} />
+			<Image src="/onboarding/slimevr_connect.avif" alt={$t("onboarding.steps.slimevr.connect.images.1")} />
+			<Image src="/onboarding/slimevr_connect_2.avif" alt={$t("onboarding.steps.slimevr.connect.images.2")} />
 		</div>
 	</div>
 </Slide>

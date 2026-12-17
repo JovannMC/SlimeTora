@@ -20,8 +20,8 @@
 		</Hint>
 
 		<div class="grid grid-cols-1 gap-4 md:grid-cols-2">
-			<Image src="/onboarding/slimevr_assign.png" alt={$t("onboarding.steps.slimevr.assign.images.1")} />
-			<Image src="/onboarding/slimevr_assign_2.png" alt={$t("onboarding.steps.slimevr.assign.images.2")} />
+			<Image src="/onboarding/slimevr_assign.avif" alt={$t("onboarding.steps.slimevr.assign.images.1")} />
+			<Image src="/onboarding/slimevr_assign_2.avif" alt={$t("onboarding.steps.slimevr.assign.images.2")} />
 		</div>
 	</div>
 </Slide>

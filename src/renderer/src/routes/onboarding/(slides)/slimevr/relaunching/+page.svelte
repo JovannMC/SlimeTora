@@ -22,7 +22,7 @@
 				border={false}
 			/>
 			<Image
-				src="/onboarding/slimevr_relaunching.png"
+				src="/onboarding/slimevr_relaunching.avif"
 				alt={$t("onboarding.steps.slimevr.relaunching.images.2")}
 			/>
 		</div>

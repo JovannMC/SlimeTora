@@ -17,15 +17,22 @@ export interface OnboardingStep {
 const hasMode = (context: OnboardingContext, mode: ConnectionMode) => context.modes.includes(mode);
 
 const STEPS: OnboardingStep[] = [
-	{ path: "/onboarding/setup/appearance", applies: () => true },
-	{ path: "/onboarding/setup/models", applies: () => true },
-	{ path: "/onboarding/setup/connect", applies: () => true },
-	{ path: "/onboarding/setup/ports", applies: (context) => hasMode(context, ConnectionMode.Serial) },
-	{ path: "/onboarding/setup/bluetooth", applies: (context) => hasMode(context, ConnectionMode.BLE) },
-	{ path: "/onboarding/setup/verify", applies: () => true },
-	{ path: "/onboarding/setup/tracker", applies: () => true },
-	{ path: "/onboarding/setup/program", applies: () => true },
-	{ path: "/onboarding/setup/slimevr", applies: () => true },
+	{ path: "/onboarding/program/appearance", applies: () => true },
+	{ path: "/onboarding/program/models", applies: () => true },
+	{ path: "/onboarding/program/connect", applies: () => true },
+	{ path: "/onboarding/program/ports", applies: (context) => hasMode(context, ConnectionMode.Serial) },
+	{ path: "/onboarding/program/bluetooth", applies: (context) => hasMode(context, ConnectionMode.BLE) },
+	{ path: "/onboarding/program/verify", applies: () => true },
+	{ path: "/onboarding/program/tracker", applies: () => true },
+	{ path: "/onboarding/program/program", applies: () => true },
+	{ path: "/onboarding/slimevr/intro", applies: () => true },
+	{ path: "/onboarding/slimevr/connect", applies: () => true },
+	{ path: "/onboarding/slimevr/assign", applies: () => true },
+	{ path: "/onboarding/slimevr/mounting", applies: () => true },
+	{ path: "/onboarding/slimevr/height_usage", applies: () => true },
+	{ path: "/onboarding/slimevr/reset", applies: () => true },
+	{ path: "/onboarding/slimevr/reset_when", applies: () => true },
+	{ path: "/onboarding/finish", applies: () => true },
 ];
 
 export const onboardingContext = derived(connection, ($connection): OnboardingContext => ({
@@ -50,4 +57,16 @@ export function nextStepPath(pathname: string, context: OnboardingContext): stri
 	const steps = applicableSteps(context);
 	const index = steps.findIndex((step) => step.path === pathname.replace(/\/+$/, ""));
 	return index < 0 ? undefined : steps[index + 1]?.path;
+}
+
+export function previousStepPath(pathname: string, context: OnboardingContext): string | undefined {
+	const steps = applicableSteps(context);
+	const index = steps.findIndex((step) => step.path === pathname.replace(/\/+$/, ""));
+	return index <= 0 ? undefined : steps[index - 1]?.path;
+}
+
+export function isLastStep(pathname: string, context: OnboardingContext): boolean {
+	const steps = applicableSteps(context);
+	const index = steps.findIndex((step) => step.path === pathname.replace(/\/+$/, ""));
+	return index >= 0 && index === steps.length - 1;
 }

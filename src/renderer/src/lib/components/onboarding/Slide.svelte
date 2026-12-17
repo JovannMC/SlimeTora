@@ -1,20 +1,21 @@
 <script lang="ts">
 	import Icon from "@iconify/svelte";
 	import { goto } from "$app/navigation";
+	import { page } from "$app/state";
 	import type { Snippet } from "svelte";
 	import Button from "#lib/components/settings/Button.svelte";
 	import { t } from "#lib/lang/index";
 	import { OverlayScrollbars } from "overlayscrollbars";
 	import { scrollbarOptions } from "#lib/util/scrollbars";
 	import clsx from "clsx";
+	import { isLastStep, nextStepPath, onboardingContext, previousStepPath } from "#lib/onboarding/steps";
+	import Hint from "./Hint.svelte";
 
 	type Props = {
 		title: string;
 		body?: string[];
 		warning?: string;
 		wide?: boolean;
-		back?: string;
-		next?: string;
 		finish?: boolean;
 		nextLabel?: string;
 		nextDisabled?: boolean;
@@ -27,14 +28,17 @@
 		body = [],
 		warning,
 		wide = false,
-		back,
-		next,
 		finish = false,
 		nextLabel,
 		nextDisabled = false,
 		onNext,
 		children,
 	}: Props = $props();
+
+	const path = $derived(page.url.pathname.replace(/\/+$/, ""));
+	const back = $derived(previousStepPath(path, $onboardingContext));
+	const next = $derived(nextStepPath(path, $onboardingContext));
+	const lastStep = $derived(finish || isLastStep(path, $onboardingContext));
 
 	let scroller = $state<HTMLDivElement>();
 
@@ -53,18 +57,14 @@
 				"max-w-184": !wide,
 			})}
 		>
-			<h1 class="text-4xl sm:text-[40px]">{title}</h1>
+			<h1 class="text-4xl sm:text-[40px]">{$t(title)}</h1>
 			{#each body as paragraph}
 				<p class="text-text-alt">{$t(paragraph)}</p>
 			{/each}
 			{#if warning}
-				<div
-					role="alert"
-					class="flex w-fit max-w-full items-start gap-2 rounded-lg border border-secondary/60 bg-secondary/10 px-4 py-2 text-left"
-				>
-					<Icon icon="ri:error-warning-line" class="mt-0.5 shrink-0 text-secondary" width={20} />
+				<Hint type="warning" className="w-fit max-w-full">
 					<p class="text-sm">{$t(warning)}</p>
-				</div>
+				</Hint>
 			{/if}
 			<div class="w-full text-left">
 				{#if children}
@@ -87,12 +87,13 @@
 			<div class="max-w-50 min-w-0 flex-1">
 				<Button
 					type="onboarding"
-					label={$t(finish ? "onboarding.done" : (nextLabel ?? "onboarding.next"))}
-					background={finish ? "secondary" : "primary"}
+					label={$t(lastStep ? "onboarding.done" : (nextLabel ?? "onboarding.next"))}
+					background={lastStep ? "secondary" : "primary"}
 					disabled={nextDisabled}
 					onClick={() => {
 						if (onNext) void onNext();
 						else if (next) void goto(next);
+						else void goto("/");
 					}}
 				/>
 			</div>

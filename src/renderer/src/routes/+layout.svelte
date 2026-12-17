@@ -7,6 +7,7 @@
 	import "../app.css";
 	import "@fontsource/chakra-petch";
 	import "overlayscrollbars/overlayscrollbars.css";
+	import "@twistedandy/bigger-picture/css";
 	import Button from "#lib/components/settings/Button.svelte";
 	import Toast from "#lib/components/Toast.svelte";
 	import Tooltip from "#lib/components/settings/Tooltip.svelte";

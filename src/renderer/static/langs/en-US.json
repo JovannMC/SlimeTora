@@ -46,7 +46,7 @@
 				"serial_description": "GX6 or GX2 dongles, or wired trackers with Bluetooth LE turned off.",
 				"bluetooth": "Bluetooth (LE)",
 				"bluetooth_description": "All trackers, including wired trackers with Bluetooth LE turned on.",
-				"checking": "Checking availability…",
+				"checking": "Checking availability\u2026",
 				"none_selected": "Pick at least one connection method to continue."
 			},
 			"ports": {
@@ -60,7 +60,7 @@
 			"bluetooth": {
 				"title": "Pair your Bluetooth trackers",
 				"body": "Power on the Bluetooth trackers you want to use, scan, and pair them. You can also pair them later in the settings.",
-				"searching": "Searching for HaritoraX trackers…",
+				"searching": "Searching for HaritoraX trackers\u2026",
 				"empty": "No trackers found yet",
 				"session_running": "A connection is already running. Stop the connection to search and pair new Bluetooth trackers.",
 				"unavailable": "Bluetooth is not available on this device right now. Check that Bluetooth is turned on and SlimeTora has permission to use it, then try again.",
@@ -87,9 +87,75 @@
 				"body": "Configure the settings for SlimeTora, including updates, behaviour, and appearance (again)."
 			},
 			"slimevr": {
+				"hint": "Click on the images to zoom in and see more details",
+				"intro": {
+					"title": "Download SlimeVR Server",
+					"body": "Download and install the latest version of SlimeVR Server, connect your VR headset, and press 'Let's get set up!' then 'External software' when you are ready to continue.",
+					"body_2": "Note: this is written for SlimeVR Server v22 and later, which is currently in beta as of 2026-12-(date). This message will be removed when it is released.",
+					"steam": "Steam Download",
+					"direct": "Direct Download",
+					"images": {
+						"1": "Onboarding page. Press 'Let's get set up!' to continue.",
+						"2": "Tracker type page. Press 'External software' to continue."
+					}
+				},
+				"connect": {
+					"title": "Connect to SlimeVR Server",
+					"body": "Click below to start a connection to your trackers and SlimeVR Server and make sure the tracker connection page shows all of your trackers. Press 'I connected all my trackers' at the bottom and in the popup to continue.",
+					"images": {
+						"1": "Tracker connection page. Make sure all of your trackers are connected and showing up here. Some trackers may appear as their tracker model and serial, or their detected body part.",
+						"2": "Tracker connection page. Make sure all of your trackers are connected and showing up here. Some trackers may appear as their tracker model and serial, or their detected body part."
+					}
+				},
+				"assign": {
+					"title": "Assign trackers",
+					"body": "Drag each connected tracker from the list onto the matching body part, or select a body part and then double tap the corresponding tracker physically.",
+					"body_x2": "For HaritoraX 2 trackers: the main 'leg' tracker (below the knee) should be the 'ankle' tracker in SlimeVR, and the 'extension' tracker (above the knee, connected by the wire) should be the 'thigh' tracker in SlimeVR.",
+					"images": {
+						"1": "Assignment page. Drag each connected tracker from the list onto the matching body part to assign it",
+						"2": "Assignment page. Select a body part on the model and then double tap the corresponding tracker physically to assign it"
+					}
+				},
+				"mounting": {
+					"title": "Mounting calibration",
+					"body": "Now you need to perform a mounting calibration for the trackers. The recommended method is step mounting which requires a single step to perform, but you can also use the other methods if you prefer. Follow the on-screen instructions to calibrate them.",
+					"images": {
+						"1": "Mounting calibration page. Select the mounting calibration method you want to use and follow the on-screen instructions to calibrate your trackers.",
+						"2": "Step mounting calibration page. Perform a mounting calibration by taking a step and holding still for a moment.",
+						"3": "Step mounting calibration page. Perform a mounting calibration by taking a step and holding still for a moment.",
+						"4": "Ski pose mounting calibration page. Perform a mounting calibration by holding a ski pose."
+					}
+				},
+				"height_usage": {
+					"title": "Height and usage",
+					"body": "SlimeVR can calculate your height automatically if your headset is connected, but you can also enter it manually if you prefer. Finally, answer the questions on how you will use your trackers which will configure some settings for you.",
+					"images": {
+						"1": "Height page. Enter your height manually or let SlimeVR calculate it automatically if your headset is connected.",
+						"2": "Usage page. Answer the questions on how you will use your trackers which will configure some settings for you."
+					}
+				},
+				"reset": {
+					"title": "Tracker resets",
+					"body": "When your trackers inevitably start drifting, you can perform different resets to fix it. With SlimeTora, we've bound the following actions to tracker button presses: one press is yaw reset, two is full reset, three is mounting reset, and four pauses or unpauses tracking.",
+					"body_2": "You may also configure tracker taps to perform different resets in the SlimeVR Server settings, or use the SlimeVR Server dashboard to perform resets manually.",
+					"images": {
+						"1": "A HaritoraX tracker. Press either button once, twice, three times, or four times to perform different actions.",
+						"2": "Tracker actions in settings page. Configure tracker taps to perform different resets in the SlimeVR Server settings."
+					}
+				},
+				"reset_when": {
+					"title": "When to reset",
+					"body": "You should reset your trackers when they start drifting out of place and not aligned with your body.",
+					"body_yaw": "A yaw reset is the one you will use the most, it eliminates most (if not all) drift on one axis. This is less accurate but the fastest and most convenient as you only need to straighten your limbs. This can even be done while laying or sitting down!",
+					"body_full": "A full reset is the most accurate and completely resets the skeleton in SlimeVR. You must be standing up straight while doing this reset.",
+					"body_mounting": "A mounting reset is used when the position of your trackers have physically moved. You must be in whichever pose you used for mounting calibration while doing this reset."
+				}
+			},
+			"finish": {
 				"title": "Time to go sliming!",
-				"body": "SlimeTora is now set up and ready to use, enjoy using your HaritoraX trackers with SlimeVR! You can also check out the SlimeTora wiki below for more & updated information.",
-				"body_later": "The SlimeVR Server part of the onboarding is not ready yet - coming soon (hopefully)!",
+				"body": "That's it, enjoy using your HaritoraX trackers with SlimeVR!",
+				"body_2": "Every time you get on VR with your trackers, SlimeTora, and SlimeVR Server open, you should perform a full reset and then a mounting reset before calibrating in-game.",
+				"body_3": "To get the most out of SlimeVR and SlimeTora, make sure to refer to the SlimeTora wiki for more information. It will guide you through everything in SlimeTora, link resources to get the most out of SlimeVR, and provide troubleshooting tips for common issues.",
 				"ready_title": "Setup complete",
 				"docs": "Open the SlimeTora wiki"
 			}
@@ -98,11 +164,11 @@
 	"home": {
 		"connected": "Trackers are enabled",
 		"disconnected": "Trackers are disabled",
-		"starting": "Starting connection…",
-		"searching": "Searching for trackers…",
-		"stopping": "Stopping trackers…",
+		"starting": "Starting connection\u2026",
+		"searching": "Searching for trackers\u2026",
+		"stopping": "Stopping trackers\u2026",
 		"session_error": "Tracker error",
-		"retry_stop": "Retrying to stop trackers…",
+		"retry_stop": "Retrying to stop trackers\u2026",
 		"slimevr_not_found": "Not connected to SlimeVR",
 		"slimevr_udp_reason": {
 			"requested": "Connected to SlimeVR over UDP transport.",
@@ -342,7 +408,7 @@
 					"beta": "Beta"
 				},
 				"check": "Check for updates",
-				"checking": "Checking for updates…",
+				"checking": "Checking for updates\u2026",
 				"app_available": "SlimeTora v{{version}} is available",
 				"app_available_toast": "SlimeTora v{{version}} is available, check settings to update",
 				"app_current": "SlimeTora is up to date",

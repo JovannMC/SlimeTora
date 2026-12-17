@@ -5,6 +5,7 @@
 	import type { Snippet } from "svelte";
 	import Button from "#lib/components/settings/Button.svelte";
 	import { t } from "#lib/lang/index";
+import { sanitize } from "#lib/util/sanitize";
 	import { OverlayScrollbars } from "overlayscrollbars";
 	import { scrollbarOptions } from "#lib/util/scrollbars";
 	import clsx from "clsx";
@@ -59,7 +60,7 @@
 		>
 			<h1 class="text-4xl sm:text-[40px]">{$t(title)}</h1>
 			{#each body as paragraph}
-				<p class="text-text-alt">{$t(paragraph)}</p>
+				<p class="text-text-alt">{@html sanitize($t(paragraph))}</p>
 			{/each}
 			{#if warning}
 				<Hint type="warning" className="w-fit max-w-full">

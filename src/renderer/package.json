@@ -18,6 +18,7 @@
 		"@sveltejs/kit": "^3.1.0",
 		"@sveltejs/vite-plugin-svelte": "^7.3.1",
 		"@tailwindcss/vite": "^4.3.3",
+		"@types/sanitize-html": "^2.16.2",
 		"svelte": "^5.57.2",
 		"svelte-check": "^4.7.7",
 		"tailwindcss": "^4.3.3",
@@ -26,6 +27,7 @@
 	},
 	"dependencies": {
 		"@fontsource/chakra-petch": "^5.3.0",
-		"@twistedandy/bigger-picture": "^1.4.8"
+		"@twistedandy/bigger-picture": "^1.4.8",
+		"sanitize-html": "^2.18.2"
 	}
 }

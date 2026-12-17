@@ -91,7 +91,7 @@
 				"intro": {
 					"title": "Download SlimeVR Server",
 					"body": "Download and install the latest version of SlimeVR Server, connect your VR headset, and press 'Let's get set up!' then 'External software' when you are ready to continue.",
-					"body_2": "Note: this is written for SlimeVR Server v22 and later, which is currently in beta as of 2026-12-(date). This message will be removed when it is released.",
+					"body_2": "<b>Note: this is written for SlimeVR Server v22 and later, which is currently in beta as of 2026-12-17. This message will be removed when it is released.</b>",
 					"steam": "Steam Download",
 					"direct": "Direct Download",
 					"images": {
@@ -110,7 +110,7 @@
 				"assign": {
 					"title": "Assign trackers",
 					"body": "Drag each connected tracker from the list onto the matching body part, or select a body part and then double tap the corresponding tracker physically.",
-					"body_x2": "For HaritoraX 2 trackers: the main 'leg' tracker (below the knee) should be the 'ankle' tracker in SlimeVR, and the 'extension' tracker (above the knee, connected by the wire) should be the 'thigh' tracker in SlimeVR.",
+					"body_x2": "<b>For HaritoraX 2 trackers:</b> the main 'leg' tracker (below the knee) should be the 'ankle' tracker in SlimeVR, and the 'extension' tracker (above the knee, connected by the wire) should be the 'thigh' tracker in SlimeVR.",
 					"images": {
 						"1": "Assignment page. Drag each connected tracker from the list onto the matching body part to assign it",
 						"2": "Assignment page. Select a body part on the model and then double tap the corresponding tracker physically to assign it"
@@ -118,7 +118,7 @@
 				},
 				"mounting": {
 					"title": "Mounting calibration",
-					"body": "Now you need to perform a mounting calibration for the trackers. The recommended method is step mounting which requires a single step to perform, but you can also use the other methods if you prefer. Follow the on-screen instructions to calibrate them.",
+					"body": "Now you need to perform a mounting calibration for the trackers. The recommended method is <b>step mounting</b> which requires a single step to perform, but you can also use the other methods if you prefer. Follow the on-screen instructions to calibrate them.",
 					"images": {
 						"1": "Mounting calibration page. Select the mounting calibration method you want to use and follow the on-screen instructions to calibrate your trackers.",
 						"2": "Step mounting calibration page. Perform a mounting calibration by taking a step and holding still for a moment.",
@@ -136,7 +136,7 @@
 				},
 				"reset": {
 					"title": "Tracker resets",
-					"body": "When your trackers inevitably start drifting, you can perform different resets to fix it. With SlimeTora, we've bound the following actions to tracker button presses: one press is yaw reset, two is full reset, three is mounting reset, and four pauses or unpauses tracking.",
+					"body": "When your trackers inevitably start drifting, you can perform different resets to fix it. With SlimeTora, we've bound the following actions to tracker button presses: <b>one</b> press is yaw reset, <b>two</b> is full reset, <b>three</b> is mounting reset, and <b>four</b> pauses or unpauses tracking.",
 					"body_2": "You may also configure tracker taps to perform different resets in the SlimeVR Server settings, or use the SlimeVR Server dashboard to perform resets manually.",
 					"images": {
 						"1": "A HaritoraX tracker. Press either button once, twice, three times, or four times to perform different actions.",
@@ -145,18 +145,18 @@
 				},
 				"reset_when": {
 					"title": "When to reset",
-					"body": "You should reset your trackers when they start drifting out of place and not aligned with your body.",
-					"body_yaw": "A yaw reset is the one you will use the most, it eliminates most (if not all) drift on one axis. This is less accurate but the fastest and most convenient as you only need to straighten your limbs. This can even be done while laying or sitting down!",
-					"body_full": "A full reset is the most accurate and completely resets the skeleton in SlimeVR. You must be standing up straight while doing this reset.",
-					"body_mounting": "A mounting reset is used when the position of your trackers have physically moved. You must be in whichever pose you used for mounting calibration while doing this reset."
+					"body": "You should reset your trackers when they start 'drifting' out of place, meaning they are not aligned with your body.",
+					"body_yaw": "A <b>yaw reset</b> is the one you will use the most, it eliminates most (if not, <i>all</i>) drift on one axis. This is less accurate but the fastest and most convenient as you only need to straighten your limbs. This can even be done while <b>laying</b> or <b>sitting down</b>!",
+					"body_full": "A <b>full reset</b> is the most accurate and completely resets the skeleton in SlimeVR. You must be <b>standing up straight</b> while doing this reset.",
+					"body_mounting": "A <b>mounting reset</b> is used when the position of your trackers have physically moved. You must be in <b>whichever pose you used for mounting calibration</b> while doing this reset."
 				}
 			},
 			"finish": {
 				"title": "Time to go sliming!",
-				"body": "That's it, enjoy using your HaritoraX trackers with SlimeVR! You can always return to the onboarding later in settings.",
-				"body_2": "Every time you get on VR with your trackers, SlimeTora, and SlimeVR Server open, you should perform a full reset and then a mounting reset before calibrating in-game.",
-				"body_3": "To get the most out of SlimeVR and SlimeTora, make sure to refer to the SlimeTora wiki for more information. It will guide you through everything in SlimeTora, link resources to get the most out of SlimeVR, and provide troubleshooting tips for common issues.",
-				"body_4": "You can also join the SlimeTora Discord or the SlimeVR Discord to ask questions and get help from the community.",
+				"body": "That's it, enjoy using your <b>HaritoraX trackers with SlimeVR</b>! You can always return to the onboarding later in settings.",
+				"body_2": "Every time you get on VR with your trackers, SlimeTora, and SlimeVR Server open, you should perform a <b>full reset</b> and then a <b>mounting reset</b> before calibrating in-game.",
+				"body_3": "To get the most out of SlimeVR and SlimeTora, make sure to refer to the <b>SlimeTora wiki</b> for more information. It will guide you through everything in SlimeTora, link resources to get the most out of SlimeVR, and provide troubleshooting tips for common issues.",
+				"body_4": "You can also join the <b>SlimeTora Discord</b> or the <b>SlimeVR Discord</b> to ask questions and get help from the community.",
 				"ready_title": "Setup complete",
 				"docs": "Open the SlimeTora wiki",
 				"discord_slimetora": "Join the SlimeTora Discord",

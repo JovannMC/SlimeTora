@@ -3,12 +3,16 @@
 	import Slide from "#lib/components/onboarding/Slide.svelte";
 	import Image from "#lib/components/onboarding/Image.svelte";
 	import { t } from "#lib/lang/index.ts";
+	import { onboardingContext } from "#lib/onboarding/steps";
+	import { TrackerModel } from "#lib/types/tracker";
+
+	// ..probably, wireless and x2 aren't separated in the onboarding
+	const hasX2 = $derived($onboardingContext.models.includes(TrackerModel.Wireless));
 </script>
 
 <Slide
 	title="onboarding.steps.slimevr.assign.title"
-	// TODO: allow inline HTML (and sanitize), only show body_x2 if HaritoraX 2 trackers were selected
-	body={["onboarding.steps.slimevr.assign.body", "onboarding.steps.slimevr.assign.body_x2"]}
+	body={["onboarding.steps.slimevr.assign.body", ...(hasX2 ? ["onboarding.steps.slimevr.assign.body_x2"] : [])]}
 >
 	<div class="flex flex-col gap-6">
 		<Hint type="info" className="w-fit mx-auto max-w-full">

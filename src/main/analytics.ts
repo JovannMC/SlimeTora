@@ -2,7 +2,7 @@ import { PRIVALYTICS_ORIGIN } from "$shared/consts";
 import type { AnalyticsPreview } from "$shared/ipc/channels";
 import { app } from "electron";
 import { randomUUID } from "node:crypto";
-import si from "systeminformation";
+import { osInfo } from "systeminformation";
 import { backendCalls } from "./backend";
 import { info } from "./log";
 import { getSetting, setSetting } from "./store";
@@ -32,7 +32,7 @@ function settings(): AnalyticsSettings {
 }
 
 async function operatingSystem(): Promise<string> {
-	const info = await si.osInfo();
+	const info = await osInfo();
 	if (info.platform === "win32") return info.distro.match(/Windows\s+\d+(?:\.\d+)?/i)?.[0] ?? info.distro;
 	if (info.platform === "darwin") return `macOS ${info.release}`;
 	if (info.platform === "linux") return `${info.distro} ${info.release}`;

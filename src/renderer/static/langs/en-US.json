@@ -91,7 +91,7 @@
 				"intro": {
 					"title": "Download SlimeVR Server",
 					"body": "Download and install the latest version of SlimeVR Server, connect your VR headset, and press 'Let's get set up!' then 'External software' when you are ready to continue.",
-					"body_2": "<b>Note: this is written for SlimeVR Server v22 and later, which is currently in beta as of 2026-12-17. This message will be removed when it is released.</b>",
+					"body_2": "<b>Note: this is written for SlimeVR Server v22 and later, which is currently in beta as of 2026-12-17. This message will be removed when it is released. Instructions may be different compared to v21 and v22.</b>",
 					"steam": "Steam Download",
 					"direct": "Direct Download",
 					"images": {

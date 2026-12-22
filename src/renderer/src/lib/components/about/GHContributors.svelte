@@ -18,7 +18,14 @@
 	};
 
 	const CACHE_KEY = "ghContribs";
-	const EXCLUDED = new Set(["JovannMC", "RealmyTheMan", "OCSYT"]);
+	const EXCLUDED = new Set([
+		"JovannMC",
+		"RealmyTheMan",
+		"OCSYT",
+		"ImgBotApp",
+		"dependabot[bot]",
+		"github-actions[bot]",
+	]);
 
 	let ghContribs: Contributor[] = $state([]);
 

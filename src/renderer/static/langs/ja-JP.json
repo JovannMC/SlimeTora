@@ -3,12 +3,12 @@
 		"version": "2",
 		"language": "日本語",
 		"translators": [
-			{ 
+			{
 				"name": "pikepikeid",
 				"link": "https://github.com/pikepikeid",
 				"pfp": "/pfp/pikepikeid.avif"
 			},
-			{ 
+			{
 				"name": "Toko-Takamiya",
 				"link": "https://github.com/toko-takamiya",
 				"pfp": "/pfp/TokoTakamiya.avif"
@@ -26,9 +26,16 @@
 		"next": "次へ",
 		"done": "完了",
 		"steps": {
-			"外観": {
+			"appearance": {
 				"title": "SlimeToraの外観を変更する",
 				"body": "SlimeToraで使用する言語とテーマを選択してください。これらは後で設定から変更できます。"
+			},
+			"linux": {
+				"title": "Linuxの権限",
+				"body": "SlimeTora は、お使いのシステムが <b>Linux</b> であることを検出しました。ターミナルで以下のコマンドを実行し、ログアウトしてから再度ログインして、SlimeTora がトラッカーにアクセスできるようにしてください:",
+				"commands": "<code>sudo usermod -aG dialout $USER</code><br><code>sudo usermod -aG uucp $USER</code>",
+				"body_2": "詳細については、以下のSlimeTora Wikiをご覧ください。",
+				"wiki": "SlimeTora Wikiを開く"
 			},
 			"models": {
 				"title": "モデルの選択",
@@ -349,7 +356,7 @@
 			},
 			"sensor_auto_correction": {
 				"name": "センサーの自動補正",
-				"tooltip": "センサーの自動補正(ダイナミックキャリブレーション)を有効または無効にします。 通常は変更する必要はありません。 補正結果は環境によって異なります。"
+				"tooltip": "センサーの自動補正(ダイナミックキャリブレーション)を有効または無効にします。 通常は変更する必要はありません。 補正結果は環境によって異なります。",
 				"accelerometer": "加速度センサー",
 				"gyroscope": "ジャイロスコープ",
 				"magnetometer": "磁力計"
@@ -444,13 +451,13 @@
 			"serial_ports": {
 				"name": "シリアルポート",
 				"tooltip": "GX(6/2)ドングルまたはHaritoraX 1.1b/1.1/1.0が使用しているシリアルポートを選択します。",
-				"none": "シリアルポートが検出されませんでした"
+				"none": "シリアルポートが検出されませんでした",
 				"wired": "有線",
 				"refresh": "更新"
 			},
 			"slimevr_server": {
 				"name": "SlimeVR Server",
-				"tooltip": "SlimeToraがSlimeVRサーバを検索する場所を設定します。 デフォルトではローカルブロードキャストアドレス(255.255.255.255)を使用して、すべてのネットワークからサーバーを検索します。"
+				"tooltip": "SlimeToraがSlimeVRサーバを検索する場所を設定します。 デフォルトではローカルブロードキャストアドレス(255.255.255.255)を使用して、すべてのネットワークからサーバーを検索します。",
 				"transport": "通信",
 				"auto": "Auto",
 				"solarxr": "SolarXR",
@@ -476,7 +483,7 @@
 			},
 			"sensor_auto_correction": {
 				"name": "センサーの自動補正",
-				"tooltip": "センサーの自動補正(ダイナミックキャリブレーション)を有効または無効にします。 通常は変更する必要はありません。 補正結果は環境によって異なります。"
+				"tooltip": "センサーの自動補正(ダイナミックキャリブレーション)を有効または無効にします。 通常は変更する必要はありません。 補正結果は環境によって異なります。",
 				"accelerometer": "加速度センサー",
 				"gyroscope": "ジャイロスコープ",
 				"magnetometer": "磁力計"

@@ -1,11 +1,14 @@
+import { platform } from "#lib/store/platform";
 import { connection } from "#lib/store/settings";
 import { ConnectionMode } from "#lib/types/connection";
 import type { TrackerModel } from "#lib/types/tracker";
+import type { AppInfo } from "$shared/ipc/channels";
 import { derived } from "svelte/store";
 
 export interface OnboardingContext {
 	models: TrackerModel[];
 	modes: ConnectionMode[];
+	platform: AppInfo["platform"] | null;
 }
 
 export interface OnboardingStep {
@@ -18,6 +21,7 @@ const hasMode = (context: OnboardingContext, mode: ConnectionMode) => context.mo
 
 const STEPS: OnboardingStep[] = [
 	{ path: "/onboarding/program/appearance", applies: () => true },
+	{ path: "/onboarding/program/linux", applies: (context) => context.platform === "linux" },
 	{ path: "/onboarding/program/models", applies: () => true },
 	{ path: "/onboarding/program/connect", applies: () => true },
 	{ path: "/onboarding/program/ports", applies: (context) => hasMode(context, ConnectionMode.Serial) },
@@ -35,9 +39,10 @@ const STEPS: OnboardingStep[] = [
 	{ path: "/onboarding/finish", applies: () => true },
 ];
 
-export const onboardingContext = derived(connection, ($connection): OnboardingContext => ({
+export const onboardingContext = derived([connection, platform], ([$connection, $platform]): OnboardingContext => ({
 	models: $connection.models,
 	modes: $connection.modes as ConnectionMode[],
+	platform: $platform,
 }));
 
 // both HaritoraX Wireless/2 and the wired trackers can use either transport

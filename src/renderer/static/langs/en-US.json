@@ -30,6 +30,13 @@
 				"title": "Change how SlimeTora looks",
 				"body": "Choose the language and theme you want to use for SlimeTora. You can change these later in the settings."
 			},
+			"linux": {
+				"title": "Linux permissions",
+				"body": "SlimeTora detected you are on a <b>Linux</b> system. Run the following commands in your terminal, then log out and back in to let SlimeTora access your trackers:",
+				"commands": "<code>sudo usermod -aG dialout $USER</code><br><code>sudo usermod -aG uucp $USER</code>",
+				"body_2": "Read the SlimeTora wiki below for more information.",
+				"wiki": "Open SlimeTora wiki"
+			},
 			"models": {
 				"title": "What do you have?",
 				"body": "Pick the model(s) of HaritoraX trackers you have. SlimeTora allows you to use multiple sets of trackers, of different models, all at the same time with no restrictions (e.g. HaritoraX 1.1b + additional HaritoraX 2 trackers).",

@@ -1,5 +1,6 @@
 <script lang="ts">
 	import Icon from "@iconify/svelte";
+	import clsx from "clsx";
 	import { fade } from "svelte/transition";
 
 	export type TooltipPosition = "up" | "down" | "left" | "right";
@@ -120,11 +121,15 @@
 			>
 				<div class="relative">
 					<div
-						class="relative rounded-md border-2 border-secondary/80 bg-quaternary px-3 py-2 text-sm shadow-lg"
-						class:tooltip-up={placement === "up"}
-						class:tooltip-down={placement === "down"}
-						class:tooltip-left={placement === "left"}
-						class:tooltip-right={placement === "right"}
+						class={clsx(
+							"relative rounded-md border-2 border-secondary/80 bg-quaternary px-3 py-2 text-sm shadow-lg",
+							{
+								"tooltip-up": placement === "up",
+								"tooltip-down": placement === "down",
+								"tooltip-left": placement === "left",
+								"tooltip-right": placement === "right",
+							},
+						)}
 					>
 						{content}
 					</div>

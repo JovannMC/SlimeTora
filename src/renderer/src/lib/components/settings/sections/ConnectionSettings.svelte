@@ -172,7 +172,7 @@
 			</h3>
 			<div class="flex flex-col gap-3 pl-1">
 				{#each MODES as { mode, label, capability }}
-					{@const capInfo = capabilities?.[capability]}
+					{const capInfo = $derived(capabilities?.[capability])}
 					<div class="flex flex-row items-end gap-1">
 						<Checkbox
 							{label}

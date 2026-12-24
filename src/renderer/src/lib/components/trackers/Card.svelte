@@ -196,7 +196,7 @@
 		<div
 			id="tracker-details-{id}"
 			class="m-4 mt-0 flex flex-col gap-2 rounded-lg bg-panel p-4"
-			use:observeTrackerMotion={id}
+			{@attach observeTrackerMotion(id)}
 		>
 			<!-- basic details -->
 			<p class="flex items-center gap-1">

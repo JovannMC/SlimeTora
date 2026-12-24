@@ -40,7 +40,7 @@
 	role={multiple ? "group" : "radiogroup"}
 >
 	{#each choices as choice (choice.value)}
-		{@const active = isSelected(choice.value)}
+		{const active = $derived(isSelected(choice.value))}
 		<button
 			type="button"
 			role={multiple ? "checkbox" : "radio"}

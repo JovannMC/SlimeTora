@@ -57,7 +57,7 @@
 			{/snippet}
 
 			{#each pairedDevices as device (device.id)}
-				{@const connected = device.connectedVia === "ble"}
+				{const connected = $derived(device.connectedVia === "ble")}
 				<BleDeviceCard
 					name={device.deviceName}
 					badge={connected

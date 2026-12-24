@@ -1,5 +1,6 @@
 <script lang="ts">
 	import Icon from "@iconify/svelte";
+	import clsx from "clsx";
 	import type { SessionState } from "$shared/backend/contract";
 
 	type Props = {
@@ -35,13 +36,10 @@
 	}: Props = $props();
 </script>
 
-<div class="tracking-status relative isolate flex items-center {className}" class:compact>
-	<div class="status-bg" class:off={status !== "on"} class:hidden={hideBg}></div>
+<div class={clsx("tracking-status relative isolate flex items-center", className, { compact })}>
+	<div class={clsx("status-bg", { off: status !== "on", hidden: hideBg })}></div>
 	<button
-		class="power-button hoverable"
-		class:connected={status === "on"}
-		class:busy
-		class:errored={status === "error"}
+		class={clsx("power-button hoverable", { connected: status === "on", busy, errored: status === "error" })}
 		aria-label={statusLabel}
 		{disabled}
 		onclick={onToggle}

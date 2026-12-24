@@ -54,29 +54,29 @@ export function attachMotionVisibility() {
 	};
 }
 
-export function observeTrackerMotion(element: HTMLElement, trackerId: string) {
-	if (elements.size === 0) {
-		focused = document.hasFocus();
-		window.addEventListener("focus", onFocus);
-		window.addEventListener("blur", onBlur);
-		document.addEventListener("visibilitychange", syncVisibleTrackers);
-		if (typeof IntersectionObserver !== "undefined") {
-			observer = new IntersectionObserver((entries) => {
-				for (const entry of entries) {
-					const item = elements.get(entry.target as HTMLElement);
-					if (item) item.visible = entry.isIntersecting;
-				}
-				syncVisibleTrackers();
-			});
+export function observeTrackerMotion(trackerId: string): (element: HTMLElement) => void {
+	return (element) => {
+		if (elements.size === 0) {
+			focused = document.hasFocus();
+			window.addEventListener("focus", onFocus);
+			window.addEventListener("blur", onBlur);
+			document.addEventListener("visibilitychange", syncVisibleTrackers);
+			if (typeof IntersectionObserver !== "undefined") {
+				observer = new IntersectionObserver((entries) => {
+					for (const entry of entries) {
+						const item = elements.get(entry.target as HTMLElement);
+						if (item) item.visible = entry.isIntersecting;
+					}
+					syncVisibleTrackers();
+				});
+			}
 		}
-	}
 
-	elements.set(element, { trackerId, visible: !observer });
-	observer?.observe(element);
-	syncVisibleTrackers();
+		elements.set(element, { trackerId, visible: !observer });
+		observer?.observe(element);
+		syncVisibleTrackers();
 
-	return {
-		destroy() {
+		return () => {
 			observer?.unobserve(element);
 			elements.delete(element);
 			if (elements.size === 0) {
@@ -87,6 +87,6 @@ export function observeTrackerMotion(element: HTMLElement, trackerId: string) {
 				document.removeEventListener("visibilitychange", syncVisibleTrackers);
 			}
 			syncVisibleTrackers();
-		},
+		};
 	};
 }

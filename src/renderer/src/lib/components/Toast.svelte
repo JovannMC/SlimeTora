@@ -29,7 +29,7 @@
 			{#if typeof toast.message === "string"}
 				{toast.message}
 			{:else}
-				{@const MessageComponent = toast.message}
+				{const MessageComponent = $derived(toast.message)}
 				<MessageComponent
 					durations={toast.durations}
 					id={toast.id}

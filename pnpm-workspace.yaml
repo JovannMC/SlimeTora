@@ -15,8 +15,7 @@ minimumReleaseAgeExclude:
     - systeminformation@6.3.1
 
 overrides:
-    # stupid dumb electron builder using usocker which is stupid old causing native compilation errors for noble
-    "usocket@0.3.0>node-gyp": "13.2.0"
+    "node-gyp@<13.2.0": "13.2.0"
     "dbus-next>xml2js": "^0.5.0"
     minimatch@>=7.0.0 <11.0.1: ^11.0.1
     minimatch@>=7.4.0 <=11.0.7: ^11.0.8

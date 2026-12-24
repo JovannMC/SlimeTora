@@ -18,7 +18,8 @@
 	import Switch from "#lib/components/settings/Switch.svelte";
 	import Tooltip from "#lib/components/settings/Tooltip.svelte";
 	import Select from "#lib/components/settings/Select.svelte";
-	import { DEFAULT_SOLARXR_ENDPOINT, DEFAULT_UDP_ENDPOINT } from "$shared/slimevr-settings";
+	import { DEFAULT_UDP_ENDPOINT } from "$shared/slimevr-settings";
+	import { solarxrEnabled } from "#lib/store/solarxr";
 	import type { Capabilities } from "$shared/ipc/channels";
 	import clsx from "clsx";
 	import { identifiedPortLabel, portLabel, shouldShowPort, type PortIdentity } from "#lib/util/ports";
@@ -261,28 +262,32 @@
 				width="300px"
 			/>
 		</h3>
-		<Select
-			label={$t("settings.connection.slimevr_server.transport")}
-			options={[
-				{ value: "auto", label: $t("settings.connection.slimevr_server.auto") },
-				{ value: "solarxr", label: $t("settings.connection.slimevr_server.solarxr") },
-				{ value: "udp", label: $t("settings.connection.slimevr_server.udp") },
-			]}
-			selected={$connection.slimevr.transport}
-			onChange={(mode) => {
-				if (mode !== "auto" && mode !== "solarxr" && mode !== "udp") return;
-				$connection.slimevr.transport = mode;
-				markRestartRequired();
-			}}
-		/>
-		<div class="grid grid-cols-1 gap-4 lg:grid-cols-2">
-			{@render endpoint("solarxr", DEFAULT_SOLARXR_ENDPOINT)}
+		{#if $solarxrEnabled}
+			<Select
+				label={$t("settings.connection.slimevr_server.transport")}
+				options={[
+					{ value: "auto", label: $t("settings.connection.slimevr_server.auto") },
+					{ value: "solarxr", label: $t("settings.connection.slimevr_server.solarxr") },
+					{ value: "udp", label: $t("settings.connection.slimevr_server.udp") },
+				]}
+				selected={$connection.slimevr.transport}
+				onChange={(mode) => {
+					if (mode !== "auto" && mode !== "solarxr" && mode !== "udp") return;
+					$connection.slimevr.transport = mode;
+					markRestartRequired();
+				}}
+			/>
+		{/if}
+		<div class="grid grid-cols-1 gap-4 {$solarxrEnabled ? 'lg:grid-cols-2' : ''}">
+			{#if $solarxrEnabled}
+				{@render endpoint("solarxr", $connection.slimevr.solarxr)}
+			{/if}
 			{@render endpoint("udp", DEFAULT_UDP_ENDPOINT)}
 		</div>
 	</div>
 </div>
 
-{#snippet endpoint(protocol: "solarxr" | "udp", defaults: typeof DEFAULT_SOLARXR_ENDPOINT)}
+{#snippet endpoint(protocol: "solarxr" | "udp", defaults: { ip: string; port: number })}
 	<div class="grid grid-cols-[2fr_1fr] gap-4">
 		<div>
 			<Input

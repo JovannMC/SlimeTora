@@ -45,6 +45,7 @@ export interface AppInfo {
 		| "cygwin"
 		| "netbsd";
 	isPackaged: boolean;
+	solarxrEnabled: boolean;
 }
 
 export interface CapabilityStatus {

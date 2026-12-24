@@ -9,6 +9,7 @@ import {
 	program,
 	type TrackerSettings as GlobalTrackerSettings,
 } from "#lib/store/settings";
+import { solarxrEnabled } from "#lib/store/solarxr";
 import { setTrackerMotion } from "#lib/store/tracker-motion";
 import { ChargeStatus } from "#lib/types/tracker";
 import { serialFromBleName } from "#lib/util/index";
@@ -311,8 +312,10 @@ let transportToastId: number | undefined;
 let transportToastKey: string | undefined;
 let transportToastTimer: ReturnType<typeof setTimeout> | undefined;
 
-// tells the user if we are connected to SlimeVR over UDP and if it doesn't support resets, pause, or diagnostics
+// if solarxr is enabled, tells the user if we are connected to SlimeVR over UDP and if it doesn't support resets, pause, or diagnostics
 function syncTransportNotice(state: SessionState): void {
+	if (!get(solarxrEnabled)) return;
+
 	clearTimeout(transportToastTimer);
 	transportToastTimer = undefined;
 

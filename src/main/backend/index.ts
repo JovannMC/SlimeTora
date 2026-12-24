@@ -10,7 +10,7 @@ import type {
 import { BACKEND_EVENTS } from "$shared/backend/contract";
 import { Channels, type CapabilityStatus } from "$shared/ipc/channels";
 import { slimevrSettingsSchema } from "$shared/settings-schema";
-import { BrowserWindow } from "electron";
+import { BrowserWindow, app } from "electron";
 import type {
 	Connection,
 	DeviceSnapshot,
@@ -61,12 +61,17 @@ const connecting = new Map<string, Promise<void>>();
 const uiImuForwarding = createImuForwarding();
 let activeOptions: SessionOptions | undefined;
 let solarxrRejectionLogged = false;
+
+// for now, SolarXR is behind a feature flag until SlimeVR Server server-rewrite is released (and final API for SolarXR trackers is decided - still in talks for figuring out the right way to have the API in the server)
+// `--enable-solarxr` or `SLIMETORA_ENABLE_SOLARXR=1`
+const solarxrEnabled = process.env.SLIMETORA_ENABLE_SOLARXR === "1" || app.commandLine.hasSwitch("enable-solarxr");
 const slimevr = new SlimeVRConnection({
 	createUdp: (endpoint, onState) => new UdpBridge(endpoint, onState),
 	onState: () => {
 		if (enabled) publishSession(sessionState.status, sessionState.error);
 	},
 	onSolarXRState: (state) => {
+		if (!solarxrEnabled) return;
 		if (state.status === "rejected") {
 			if (!solarxrRejectionLogged) {
 				solarxrRejectionLogged = true;
@@ -86,6 +91,7 @@ const slimevr = new SlimeVRConnection({
 				: "SolarXR did not respond, falling back to UDP",
 		),
 	onError: (err) => error(["backend", "slimevr"], String(err)),
+	solarxrEnabled,
 });
 
 const reconnect = createReconnectController({
@@ -575,6 +581,8 @@ async function createBackend(): Promise<HaritoraX> {
 	info(["backend"], "haritorax-interpreter initialized");
 	return backend;
 }
+
+export { solarxrEnabled };
 
 export async function getTransportCapabilities(): Promise<import("$shared/ipc/channels").Capabilities> {
 	const probe = async (kind: "serial" | "bluetooth-le"): Promise<CapabilityStatus> => {

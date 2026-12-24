@@ -4,7 +4,7 @@ import { settingsSchema } from "$shared/settings-schema";
 import { app, ipcMain, shell } from "electron";
 import { isDeepStrictEqual } from "node:util";
 import { getAnalyticsEnabled, getAnalyticsPreview, noteAnalyticsSetupChanged, setAnalyticsEnabled } from "../analytics";
-import { getTransportCapabilities, registerBackendIpc } from "../backend";
+import { getTransportCapabilities, registerBackendIpc, solarxrEnabled } from "../backend";
 import { getCustomThemes } from "../custom-themes";
 import { configureLogging, logsDirectory, warn, writeRecord } from "../log";
 import { backupSetting, deleteSetting, getSetting, setSetting } from "../store";
@@ -33,6 +33,7 @@ function getAppInfo(): AppInfo {
 		nodeVersion: process.versions.node,
 		platform: process.platform,
 		isPackaged: app.isPackaged,
+		solarxrEnabled,
 	};
 }
 

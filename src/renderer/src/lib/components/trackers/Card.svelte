@@ -15,6 +15,7 @@
 	import { t } from "#lib/lang/index";
 	import { ChargeStatus } from "#lib/types/tracker";
 	import Tooltip from "../settings/Tooltip.svelte";
+	import { solarxrEnabled } from "#lib/store/solarxr";
 	import { onMount, untrack } from "svelte";
 
 	type Props = {
@@ -72,7 +73,7 @@
 	);
 	const rssi = $derived(tracker?.data.rssi);
 
-	const slimevrDiagnostic = $derived($sessionState.slimevrDiagnostics?.[id]);
+	const slimevrDiagnostic = $derived($solarxrEnabled ? $sessionState.slimevrDiagnostics?.[id] : undefined);
 	const slimevrStatus = $derived(
 		slimevrDiagnostic?.status ?? ($sessionState.slimevrConnected ? "waiting" : "unavailable"),
 	);
@@ -152,7 +153,7 @@
 						<Icon icon="ri:signal-wifi-fill" width={14} class="text-text-alt" />
 						<span class="text-text-alt">{rssi === undefined ? "N/A" : `${rssi} dBm`}</span>
 					</span>
-					{#if variant === "home" && $sessionState.slimevrTransport === "solarxr" && slimevrDiagnostic?.tps !== undefined}
+					{#if variant === "home" && $solarxrEnabled && $sessionState.slimevrTransport === "solarxr" && slimevrDiagnostic?.tps !== undefined}
 						<span class="flex items-center gap-1">
 							<Icon icon="ri:speed-up-fill" width={14} class="text-text-alt" />
 							<span class="text-text-alt" aria-label="SlimeVR TPS">{slimevrDiagnostic.tps} TPS</span>
@@ -225,7 +226,7 @@
 			</p>
 
 			<!-- slimevr diagnostic info -->
-			{#if variant === "home" && $sessionState.slimevrTransport === "solarxr"}
+			{#if variant === "home" && $solarxrEnabled && $sessionState.slimevrTransport === "solarxr"}
 				<p aria-label="SlimeVR diagnostics">
 					<b>{$t("home.card.slimevr.title")}</b>
 					{$t(`home.card.slimevr.status.${slimevrStatus}`)} - {slimevrAssignment} - {slimevrDiagnostic?.tps ??
